@@ -66,6 +66,9 @@ alias a="git add"
 alias c="git commit -m"
 alias p="git push"
 
+#kubectl
+alias k="kubectl"
+
 # fzf
 source <(fzf --zsh)
 

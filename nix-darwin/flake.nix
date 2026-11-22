@@ -51,12 +51,19 @@
             fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
             environment.systemPackages = [
-		pkgs.pandoc
-		pkgs.antigravity-ide
-		pkgs.utm
-		pkgs.neovim
-		pkgs.nodejs_22
+		pkgs.orbstack
+                pkgs.pandoc
+                pkgs.antigravity-ide
+                pkgs.utm
+                pkgs.go
+                pkgs.kind
+                pkgs.neovim
+                pkgs.nodejs_22
                 pkgs.opencode
+                pkgs.docker
+                pkgs.kubectl
+                pkgs.kubernetes-helm
+                pkgs.minikube
                 pkgs.oxipng
                 pkgs.bwbasic
                 pkgs.ffmpeg
@@ -93,7 +100,7 @@
                 pkgs.nmap
                 pkgs.platformio-core
                 pkgs.moon-buggy
-		pkgs.tree
+		        pkgs.tree
             ] ++ craftApps;
 
             system.activationScripts.applications.text = ''
