@@ -66,6 +66,9 @@ alias a="git add"
 alias c="git commit -m"
 alias p="git push"
 
+#grep
+alias G="grep --color=auto -i"
+
 #kubectl
 alias k="kubectl"
 
