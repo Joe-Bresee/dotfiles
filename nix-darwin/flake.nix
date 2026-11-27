@@ -116,6 +116,11 @@
                 '') craftApps}
             '';
 
+            services.aerospace = {
+                enable = true;
+		        settings = builtins.fromTOML (builtins.readFile ./aerospace.toml);
+            };
+
             programs.zsh.enable = true;
             security.pam.services.sudo_local.touchIdAuth = true;
 
@@ -148,7 +153,6 @@
 		    "drawio"
                     "brave-browser"
                     "obsidian"
-                    "nikitabobko/tap/aerospace"
                     "ghostty"
                     "raycast"
                     "github"
