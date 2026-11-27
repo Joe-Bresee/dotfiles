@@ -1,7 +1,12 @@
 {
     "github.copilot.nextEditSuggestions.enabled": true,
     "github.copilot.enable": {
-        "nix": true
+        "*": true,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false,
+        "nix": false,
+        "yaml": true
     },
     "workbench.colorTheme": "Catppuccin Mocha",
     "catppuccin.accentColor": "mauve",
@@ -21,8 +26,8 @@
             "statusBar.background": "#11111b"
         }
     },
-    "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
-    "editor.fontFamily": "JetBrainsMono Nerd Font",
+    "terminal.integrated.fontFamily": "SF Mono",
+    "editor.fontFamily": "SF Mono",
     "editor.fontLigatures": true,
     "editor.fontSize": 13,
     "editor.semanticHighlighting.enabled": true,
@@ -115,6 +120,7 @@
     "editorHint.foreground": "#94e2d5",
     "terminal.integrated.gpuAcceleration": "on",
     "terminal.integrated.enableImages": true,
+    "editor.formatOnSave": true,
     "terminal.ansiBlack": "#45475a",
     "terminal.ansiRed": "#f38ba8",
     "terminal.ansiGreen": "#a6e3a1",
@@ -130,5 +136,34 @@
     "terminal.ansiBrightBlue": "#89b4fa",
     "terminal.ansiBrightMagenta": "#cba6f7",
     "terminal.ansiBrightCyan": "#94e2d5",
-    "terminal.ansiBrightWhite": "#f5e0dc"
+    "terminal.ansiBrightWhite": "#f5e0dc",
+    "workbench.browser.searchEngine": "google",
+    "chat.viewSessions.orientation": "stacked",
+    "explorer.confirmDragAndDrop": false,
+    "extensions.autoCheckUpdates": false,
+    "update.showReleaseNotes": false,
+    "explorer.confirmDelete": false,
+    "chat.tools.urls.autoApprove": {
+        "https://code.visualstudio.com": true,
+        "https://github.com/microsoft/vscode/wiki/*": true,
+        "https://docs.google.com": true
+    },
+    "workbench.browser.showInTitleBar": true,
+    "update.mode": "none",
+    "security.workspace.trust.untrustedFiles": "open",
+    "chat.tools.terminal.autoApprove": {
+        "command": true,
+        "printf": true,
+        "true": true
+    },
+    "redhat.telemetry.enabled": false,
+    "yaml.schemas": {
+        "file:///Users/jkbresee/.vscode/extensions/continue.continue-2.0.0-darwin-arm64/config-yaml-schema.json": [
+            ".continue/**/*.yaml"
+        ]
+    },
+    "vs-kubernetes": {
+        "vscode-kubernetes.minikube-path-mac": "/Users/jkbresee/.vs-kubernetes/tools/minikube/darwin-arm64/minikube"
+    },
+    "makefile.configureOnOpen": true
 }
