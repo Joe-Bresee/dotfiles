@@ -162,6 +162,9 @@
             ".continue/**/*.yaml"
         ]
     },
+    "json.schemaDownload.trustedDomains": {
+        "https://raw.githubusercontent.com/catppuccin/vscode/": true
+    },
     "vs-kubernetes": {
         "vscode-kubernetes.minikube-path-mac": "/Users/jkbresee/.vs-kubernetes/tools/minikube/darwin-arm64/minikube"
     },
