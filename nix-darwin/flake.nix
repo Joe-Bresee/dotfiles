@@ -48,7 +48,10 @@
         in
         {
             nixpkgs.config.allowUnfree = true;
-            fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+            fonts.packages = [ 
+		pkgs.nerd-fonts.jetbrains-mono
+		pkgs.nerd-fonts.symbols-only
+	    ];
 
             environment.systemPackages = [
 		pkgs.basalt
