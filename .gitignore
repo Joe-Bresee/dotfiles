@@ -1,6 +1,12 @@
 .DS_Store
 **/.DS_Store
-.DS_Store
-**/.DS_Store
-.DS_Store
-**/.DS_Store
+.env
+.env.*
+!.env.example
+**/*.local.json
+**/*.local.jsonc
+/raycast/.config/raycast/config.json
+/raycast/.config/raycast/ai/providers.yaml
+/raycast/.config/raycast/extensions/
+/opencode/.config/opencode/service.json
+/opencode/.config/opencode/node_modules/

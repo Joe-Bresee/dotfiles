@@ -1,0 +1,62 @@
+# Dotfiles
+
+This repository uses Nix-Darwin for macOS system configuration and package
+declarations, and GNU Stow for user-level configuration files.
+
+## Applying configuration
+
+Apply the Darwin system configuration with:
+
+```sh
+renix
+```
+
+Apply the curated set of Stow packages with:
+
+```sh
+./bin/stow
+```
+
+Preview the Stow changes first with `./bin/stow --simulate --verbose`. The
+helper deliberately lists packages instead of globbing every directory, and
+ignores auxiliary files that are not home-directory configuration. It does not
+install `btop` or `vscode`, whose current settings files are regular files in
+their destination locations; back those up and link them deliberately if you
+want them Stow-managed.
+
+Nix-Darwin reads `nix-darwin/aerospace.toml`, the single AeroSpace config
+source. The Stow package path `aerospace/.aerospace.toml` links to that file.
+
+## Application configuration
+
+- Neovim's tracked `nvim/.config/nvim/init.lua` is the current configuration.
+  Plugins are managed with Neovim's built-in `vim.pack`.
+- OpenCode's portable configuration is in `opencode/.config/opencode/`.
+  The Gemini key is read from `~/.secrets/gemini-api-key`; the MCP toolkit path
+  uses `$HOME` interpolation. Keep service credentials and generated
+  `node_modules` out of this repository.
+- `raycast/providers.yaml.template` is based on the current local model
+  providers. Render it with `envsubst` after setting the endpoint and API-key
+  variables in your local environment. Keep the rendered
+  `~/.config/raycast/ai/providers.yaml` and Raycast's token-bearing
+  `config.json` out of Git.
+
+## Secrets and machine-specific values
+
+Do not commit passwords, API keys, access tokens, private keys, or exported
+application state that contains credentials. Store secrets in macOS Keychain,
+`pass`, or a local file with restrictive permissions; reference them from
+configuration at runtime rather than putting the value in a tracked file.
+OpenCode supports `{file:...}` and `{env:...}` references. For applications
+that require literal secrets in generated configuration, keep a template in
+Git and render the live file locally.
+
+Keep machine-specific paths and endpoints in environment variables or
+untracked local overrides. Use placeholders in templates, and ignore local
+override files. Review any account names, email addresses, hostnames, or
+absolute paths before publishing this repository; those can be personal even
+when they are not credentials. The tracked mail configuration uses password
+commands rather than a literal password, but still contains account-specific
+settings.
+
+This doc was AI generated.

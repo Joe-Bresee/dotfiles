@@ -85,7 +85,7 @@
                 pkgs.vscode
                 pkgs.fastfetch
                 pkgs.python312
-                pkgs.python312Packages.pip
+                pkgs.pay-respects
                 pkgs.nicotine-plus
                 pkgs.gh-dash
                 pkgs.k9s
@@ -143,7 +143,6 @@
                 ];
                 brews = [
                     "anthonymaley/musictui/musictui"
-		    "thefuck"
                 ];
                 casks = [
 		    "github-copilot-app"

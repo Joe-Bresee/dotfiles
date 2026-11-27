@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+
+stow \
+    --dir="$repo_dir" \
+    --target="${HOME:?HOME must be set}" \
+    --ignore='^(default_config|starship_catpuccinmocha\.toml|extensions\.txt|install-extensions\.sh)$' \
+    "$@" \
+    aerospace ghostty isync mailcap msmtp neomutt nvim opencode starship taskwarrior yazi zsh

@@ -1,0 +1,56 @@
+providers:
+  - id: gpt-oss-local
+    name: GPT-OSS 20B (Local)
+    base_url: ${RAYCAST_GPT_OSS_LOCAL_BASE_URL}
+    models:
+      - id: mlx-community/gpt-oss-20b-MXFP4-Q8
+        name: mlx-community/gpt-oss-20b-MXFP4-Q8
+        provider: gpt-oss-local
+        description: mlx-community/gpt-oss-20b-MXFP4-Q8 via GPT-OSS 20B (Local)
+        context: 128000
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: false
+          system_message:
+            supported: true
+          tools:
+            supported: false
+          reasoning_effort:
+            supported: false
+      - id: mlx-community/Qwen3.5-9B-MLX-4bit
+        name: mlx-community/Qwen3.5-9B-MLX-4bit
+        provider: gpt-oss-local
+        description: mlx-community/Qwen3.5-9B-MLX-4bit via GPT-OSS 20B (Local)
+        context: 128000
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: false
+          system_message:
+            supported: true
+          tools:
+            supported: false
+          reasoning_effort:
+            supported: false
+  - id: local-qwen-mlx
+    name: Local Qwen3.5/9B MLX
+    base_url: ${RAYCAST_QWEN_LOCAL_BASE_URL}
+    api_keys:
+      default: ${RAYCAST_LOCAL_QWEN_API_KEY}
+    models:
+      - id: mlx-community/Qwen3.5-9B-MLX-4bit
+        name: Qwen 3.5 9B (Local)
+        provider: default
+        context: 128000
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: true
+          system_message:
+            supported: true
+          tools:
+            supported: true

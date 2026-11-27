@@ -43,6 +43,9 @@ alias zshrc="code ~/dotfiles/zsh/.zshrc"
 alias shsrc="source ~/.zshrc"
 alias nvimrc="nvim ~/dotfiles/nvim/.config/nvim"
 
+eval "$(pay-respects zsh --alias fuck)"
+alias f='__pr_main suggest'
+
 # nav
 alias ..="cd .."
 alias ~="cd ~"
