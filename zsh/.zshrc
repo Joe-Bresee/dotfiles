@@ -68,6 +68,7 @@ alias s="git status"
 alias a="git add"
 alias c="git commit -m"
 alias p="git push"
+alias pul="git pull"
 
 #grep
 alias G="grep --color=auto -i"

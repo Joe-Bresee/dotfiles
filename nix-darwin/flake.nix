@@ -84,7 +84,7 @@
                 pkgs.zoxide
                 pkgs.vscode
                 pkgs.fastfetch
-                pkgs.python312
+                (pkgs.python312.withPackages (ps: [ ps.pip ]))
                 pkgs.pay-respects
                 pkgs.nicotine-plus
                 pkgs.gh-dash
