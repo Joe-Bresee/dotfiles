@@ -36,6 +36,14 @@ ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=#94e2d5'
 
 
 # aliases
+alias spc="spacelist"
+quitapp() {
+    if [[ -z "$1" ]]; then
+        print "Usage: quitapp <appname>"
+        return 2
+    fi
+    osascript -e "tell application \"$1\" to quit"
+}
 
 # nix-darwin
 alias renix="sudo darwin-rebuild switch --flake ~/dotfiles/nix-darwin#Joes-MacBook-Pro"
@@ -88,7 +96,6 @@ eval "$(starship init zsh)"
 # fastfetch on new terminal
 if [[ -o interactive ]] && [[ -z "$FASTFETCH_SHOWN" ]]; then
     fastfetch
-    spacelist
     export FASTFETCH_SHOWN=1
 fi
 

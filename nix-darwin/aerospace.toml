@@ -46,8 +46,8 @@ on-mode-changed = ""
 focus-follows-mouse.enabled = false
 key-mapping.preset = 'qwerty'
 
-gaps.inner.horizontal = 5
-gaps.inner.vertical = 5
+gaps.inner.horizontal = 10
+gaps.inner.vertical = 10
 gaps.outer.left = 0
 gaps.outer.bottom = 0
 gaps.outer.top = 0
