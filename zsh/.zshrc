@@ -88,6 +88,7 @@ eval "$(starship init zsh)"
 # fastfetch on new terminal
 if [[ -o interactive ]] && [[ -z "$FASTFETCH_SHOWN" ]]; then
     fastfetch
+    spacelist
     export FASTFETCH_SHOWN=1
 fi
 

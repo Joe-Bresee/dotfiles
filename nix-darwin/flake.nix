@@ -121,6 +121,12 @@
 		        settings = builtins.fromTOML (builtins.readFile ./aerospace.toml);
             };
 
+            system.defaults.dock = {
+                expose-group-apps = true;
+                autohide = true;
+            };
+            system.defaults.NSGlobalDomain.NSWindowShouldDragOnGesture = true;
+
             programs.zsh.enable = true;
             security.pam.services.sudo_local.touchIdAuth = true;
 
@@ -139,17 +145,19 @@
                 };
                 taps = [
                     "anthonymaley/musictui"
-		    "Sikarugir-App/sikarugir"
+		            "Sikarugir-App/sikarugir"
+                    "magicmark/tap"
                 ];
                 brews = [
                     "anthonymaley/musictui/musictui"
+                    "magicmark/tap/spacelist"
                 ];
                 casks = [
-		    "github-copilot-app"
-		    "antigravity-cli"
-		    "Sikarugir-App/sikarugir/sikarugir"
-		    "the-unarchiver"
-		    "drawio"
+                    "github-copilot-app"
+                    "antigravity-cli"
+                    "Sikarugir-App/sikarugir/sikarugir"
+                    "the-unarchiver"
+                    "drawio"
                     "brave-browser"
                     "obsidian"
                     "ghostty"
@@ -159,7 +167,7 @@
                     "discord"
                     "raspberry-pi-imager"
                     "garmin-express"
-		    "orcaslicer"
+		            "orcaslicer"
                 ];
             };
         };
