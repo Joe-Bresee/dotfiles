@@ -26,14 +26,14 @@ news.version=3.4.2
 #include no-color.theme
 
 
-# catpuccinmocha
+# Everforest Dark Soft, using Ghostty's terminal palette
 # General decoration
 color.label=color4
 color.label.sort=color4
 color.alternate=
 color.header=color6
 color.footnote=color3
-color.warning=bold color1
+color.warning=bold color3
 color.error=white on color1
 color.debug=color4
 

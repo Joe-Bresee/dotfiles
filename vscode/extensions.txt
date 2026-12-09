@@ -1,5 +1,6 @@
 bbenoist.nix
 catppuccin.catppuccin-vsc
+frost-ra9.everforest-remastered
 continue.continue
 github.github-vscode-theme
 github.vscode-github-actions

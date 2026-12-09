@@ -26,3 +26,54 @@ auto_view image/png image/jpeg image/gif image/webp
 alternative_order text/plain text/html
 
 set mailcap_path = ~/.mailcap
+
+# Everforest Dark Soft theme
+set color_directcolor = yes
+
+color normal        "#D3C6AA" default
+color error         "#E67E80" default
+color message       "#A7C080" default
+color indicator     "#333C43" "#A7C080"
+color status        "#D3C6AA" "#3A464C"
+color tree          "#7A8478" default
+color search        "#333C43" "#DBBC7F"
+color tilde         "#4D5960" default
+color markers       "#E69875" default
+
+# Index
+color index         "#D3C6AA" default "~A"
+color index         "#E67E80" default "~D"
+color index         "#DBBC7F" default "~F"
+color index         "#A7C080" default "~N"
+color index         "#83C092" default "~O"
+color index         "#7FBBB3" default "~T"
+color index         "#D699B6" default "~P"
+color index_author  "#7FBBB3" default ".*"
+color index_date    "#859289" default
+color index_subject "#D3C6AA" default ".*"
+
+# Sidebar
+color sidebar_divider   "#4D5960" default
+color sidebar_highlight "#333C43" "#A7C080"
+color sidebar_indicator "#333C43" "#A7C080"
+color sidebar_new       "#A7C080" default
+color sidebar_flagged   "#DBBC7F" default
+color sidebar_ordinary  "#9DA9A0" default
+
+# Pager & headers
+color hdrdefault    "#859289" default
+color header        "#7FBBB3" default "^(From|To|Cc|Bcc):"
+color header        "#A7C080" default "^Subject:"
+color header        "#DBBC7F" default "^Date:"
+color quoted        "#83C092" default
+color quoted1       "#7FBBB3" default
+color quoted2       "#D699B6" default
+color quoted3       "#DBBC7F" default
+color signature     "#7A8478" default
+color attachment    "#E69875" default
+color bold          "#D3C6AA" default
+color underline     "#D3C6AA" default
+
+# URLs & email addresses in body
+color body          "#7FBBB3" default "([a-z][a-z0-9+-]*://[^ \t\n\r\"<>()]+)"
+color body          "#83C092" default "[-a-z_0-9.%$]+@[-a-z_0-9.]+\\.[-a-z][-a-z]+"

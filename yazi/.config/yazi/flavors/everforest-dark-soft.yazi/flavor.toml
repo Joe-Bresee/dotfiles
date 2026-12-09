@@ -1,0 +1,84 @@
+# Everforest Dark Soft
+
+[mgr]
+cwd = { fg = "#83C092" }
+find_keyword = { fg = "#DBBC7F", bold = true, underline = true }
+find_position = { fg = "#D699B6", bold = true }
+marker_copied = { fg = "#A7C080", bg = "#A7C080" }
+marker_cut = { fg = "#E67E80", bg = "#E67E80" }
+marker_marked = { fg = "#83C092", bg = "#83C092" }
+marker_selected = { fg = "#DBBC7F", bg = "#DBBC7F" }
+count_copied = { fg = "#333C43", bg = "#A7C080" }
+count_cut = { fg = "#333C43", bg = "#E67E80" }
+count_selected = { fg = "#333C43", bg = "#DBBC7F" }
+border_style = { fg = "#859289" }
+
+[tabs]
+active = { fg = "#333C43", bg = "#A7C080", bold = true }
+inactive = { fg = "#9DA9A0", bg = "#3A464C" }
+
+[mode]
+normal_main = { fg = "#333C43", bg = "#A7C080", bold = true }
+normal_alt = { fg = "#A7C080", bg = "#3A464C" }
+select_main = { fg = "#333C43", bg = "#83C092", bold = true }
+select_alt = { fg = "#83C092", bg = "#3A464C" }
+unset_main = { fg = "#333C43", bg = "#E69875", bold = true }
+unset_alt = { fg = "#E69875", bg = "#3A464C" }
+
+[status]
+perm_sep = { fg = "#859289" }
+perm_type = { fg = "#7FBBB3" }
+perm_read = { fg = "#DBBC7F" }
+perm_write = { fg = "#E67E80" }
+perm_exec = { fg = "#A7C080" }
+progress_label = { fg = "#333C43", bg = "#D3C6AA", bold = true }
+progress_normal = { fg = "#A7C080", bg = "#434F55" }
+progress_error = { fg = "#DBBC7F", bg = "#E67E80" }
+
+[pick]
+border = { fg = "#7FBBB3" }
+active = { fg = "#D699B6", bold = true }
+
+[input]
+border = { fg = "#7FBBB3" }
+
+[cmp]
+border = { fg = "#7FBBB3" }
+
+[tasks]
+border = { fg = "#7FBBB3" }
+hovered = { fg = "#D699B6", bold = true }
+
+[which]
+border = { fg = "#7FBBB3" }
+cand = { fg = "#83C092" }
+rest = { fg = "#9DA9A0" }
+desc = { fg = "#D699B6" }
+separator_style = { fg = "#4D5960" }
+
+[help]
+on = { fg = "#83C092" }
+run = { fg = "#D699B6" }
+footer = { fg = "#333C43", bg = "#D3C6AA" }
+
+[spot]
+border = { fg = "#7FBBB3" }
+title = { fg = "#7FBBB3" }
+tbl_col = { fg = "#83C092" }
+tbl_cell = { fg = "#D699B6", bg = "#434F55" }
+
+[notify]
+title_info = { fg = "#A7C080" }
+title_warn = { fg = "#DBBC7F" }
+title_error = { fg = "#E67E80" }
+
+[filetype]
+rules = [
+    { mime = "**/image/*", fg = "#83C092" },
+    { mime = "**/{audio,video}/*", fg = "#DBBC7F" },
+    { mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#D699B6" },
+    { mime = "**/application/{pdf,doc,rtf}", fg = "#A7C080" },
+    { mime = "vfs/{absent,stale}", fg = "#9DA9A0" },
+    { url = "*", fg = "#D3C6AA" },
+    { url = "*/", fg = "#7FBBB3" },
+]

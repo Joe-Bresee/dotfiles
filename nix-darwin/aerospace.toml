@@ -57,9 +57,13 @@ gaps.outer.right = 0
 on-window-detected = [
     { if = { app-id = 'com.mitchellh.ghostty' }, run = 'move-node-to-workspace 1-term' },
     { if = { app-id = 'md.obsidian' }, run = 'move-node-to-workspace 2-notes' },
+    { if = { app-id = 'com.microsoft.VSCode' }, run = 'move-node-to-workspace 1-term' },
+    { if = { app-id = 'com.hnc.Discord' }, run = 'move-node-to-workspace 7-comms' },
+    { if = { app-id = 'com.brave.Browser', window-title-regex-substring = '(?i)(uvic\.ca|brightspace)' }, run = 'move-node-to-workspace 4-skool' },
+    { if = { app-id = 'com.brave.Browser', window-title-regex-substring = 'YouTube' }, run = 'move-node-to-workspace 9-display2' },
     { if = { app-id = 'com.brave.Browser' }, run = 'move-node-to-workspace 3-web' },
-    { if = { app-id = 'com.apple.mail' }, run = 'move-node-to-workspace 4-skool' },
-    { if = { app-id = 'com.apple.MobileSMS' }, run = 'move-node-to-workspace 4-skool' },
+    { if = { app-id = 'com.apple.mail' }, run = 'move-node-to-workspace 7-comms' },
+    { if = { app-id = 'com.apple.MobileSMS' }, run = 'move-node-to-workspace 7-comms' },
     { if = { app-id = 'com.apple.iCal' }, run = 'move-node-to-workspace 8-cal' },
 ]
 

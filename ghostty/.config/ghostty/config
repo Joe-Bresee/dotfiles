@@ -1,10 +1,7 @@
 font-family = "SF Mono"
 font-family = "Symbols Nerd Font Mono"
 
-# catppuccin-mocha
-background = #11111b
-foreground = #cdd6f4
-
+theme = "Everforest Dark Soft"
 # background-image = /Users/jkbresee/.config/ghostty/wallpaper.png
 # background-image-opacity = 2
 # background-image-fit = cover
@@ -15,7 +12,6 @@ background-blur = macos-glass-clear
 cursor-opacity = 0.75
 cursor-style = block_hollow
 cursor-style-blink = false
-cursor-text = #b4befe
 cursor-click-to-move = true
 
 keybind = global:cmd+backquote=toggle_quick_terminal
@@ -41,3 +37,11 @@ keybind = ctrl+alt+shift+h=new_split:left
 keybind = ctrl+alt+shift+j=new_split:down
 keybind = ctrl+alt+shift+k=new_split:up
 keybind = ctrl+alt+shift+l=new_split:right
+
+# Remove the blank border around TUIOS inside Ghostty
+window-padding-x = 0
+window-padding-y = 0
+window-padding-balance = true
+
+# Let macOS Option act as Alt so Opt+1..9, Opt+Space, and Opt+Esc work in TUIOS
+macos-option-as-alt = true

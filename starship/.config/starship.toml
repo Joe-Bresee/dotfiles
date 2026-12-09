@@ -1,13 +1,13 @@
 format = """
-[](fg:red)\
+[](fg:green)\
 $sudo\
 $username\
 $hostname\
-[](fg:red bg:peach)\
+[](fg:green bg:teal)\
 $directory\
-[](fg:peach bg:yellow)\
+[](fg:teal bg:blue)\
 $git_branch$git_commit$git_status$git_state\
-[](fg:yellow bg:surface2)\
+[](fg:blue bg:surface2)\
 [](fg:surface2 bg:surface0)\
 $time\
 [](fg:surface0) \
@@ -16,7 +16,7 @@ $character\
 
 right_format = "[](fg:right_bg_primary)$localip$shlvl$singularity$kubernetes$nats$vcsh$fossil_branch$fossil_metrics$git_metrics$hg_branch$hg_state$pijul_channel$docker_context$package$bun$c$cmake$cobol$cpp$daml$dart$deno$dotnet$elixir$elm$erlang$fennel$fortran$gleam$golang$gradle$haskell$haxe$helm$java$julia$kotlin$lua$maven$mojo$nim$nodejs$ocaml$odin$opa$php$pulumi$purescript$python$quarto$raku$rlang$red$ruby$rust$scala$solidity$swift$terraform$typst$vlang$vagrant$xmake$zig$buf$guix_shell$nix_shell$conda$pixi$meson$spack$aws$gcloud$openstack$azure$direnv$env_var$mise$crystal$cmd_duration$line_break$jobs$status$container$netns$shell$memory_usage$battery[](fg:right_bg_primary)"
 
-palette = 'catppuccin_mocha'
+palette = 'everforest_dark_soft'
 
 # Transient left and right prompt profiles
 [profiles]
@@ -30,48 +30,48 @@ command_timeout = "500"
 add_newline = "false"
 follow_symlinks = "true"
 
-[palettes.catppuccin_mocha]
-rosewater = "#f5e0dc"
-flamingo = "#f2cdcd"
-pink = "#f5c2e7"
-mauve = "#cba6f7"
-red = "#f38ba8"
-maroon = "#eba0ac"
-peach = "#fab387"
-yellow = "#f9e2af"
-green = "#a6e3a1"
-teal = "#387a6f"
-sky = "#89dceb"
-sapphire = "#74c7ec"
-blue = "#89b4fa"
-lavender = "#b4befe"
-text = "#cdd6f4"
-subtext1 = "#bac2de"
-subtext0 = "#a6adc8"
-overlay2 = "#9399b2"
-overlay1 = "#7f849c"
-overlay0 = "#6c7086"
-surface2 = "#585b70"
-surface1 = "#45475a"
-surface0 = "#313244"
-base = "#1e1e2e"
-mantle = "#181825"
-crust = "#11111b"
+[palettes.everforest_dark_soft]
+rosewater = "#D3C6AA"
+flamingo = "#E67E80"
+pink = "#D699B6"
+mauve = "#D699B6"
+red = "#E67E80"
+maroon = "#E69875"
+peach = "#E69875"
+yellow = "#DBBC7F"
+green = "#A7C080"
+teal = "#83C092"
+sky = "#83C092"
+sapphire = "#7FBBB3"
+blue = "#7FBBB3"
+lavender = "#D699B6"
+text = "#D3C6AA"
+subtext1 = "#9DA9A0"
+subtext0 = "#859289"
+overlay2 = "#9DA9A0"
+overlay1 = "#859289"
+overlay0 = "#7A8478"
+surface2 = "#4D5960"
+surface1 = "#434F55"
+surface0 = "#3A464C"
+base = "#333C43"
+mantle = "#293136"
+crust = "#293136"
 
 # Prompt role colors
-bg_primary = "#313244"
-fg_primary = "#a6e3a1"
-bg_secondary = "#1e1e2e"
-fg_secondary = "#cdd6f4"
-bg_tertiary = "#11111b"
-fg_tertiary = "#6c7086"
-fg_quaternary = "#9399b2"
-right_bg_primary = "#313244"
-right_fg_primary = "#a6e3a1"
-right_bg_secondary = "#1e1e2e"
-right_fg_secondary = "#cdd6f4"
-right_bg_tertiary = "#11111b"
-right_fg_tertiary = "#6c7086"
+bg_primary = "#3A464C"
+fg_primary = "#A7C080"
+bg_secondary = "#333C43"
+fg_secondary = "#D3C6AA"
+bg_tertiary = "#293136"
+fg_tertiary = "#859289"
+fg_quaternary = "#9DA9A0"
+right_bg_primary = "#3A464C"
+right_fg_primary = "#A7C080"
+right_bg_secondary = "#333C43"
+right_fg_secondary = "#D3C6AA"
+right_bg_tertiary = "#293136"
+right_fg_tertiary = "#859289"
 
 [aws]
 format = 'on [$symbol($profile )(\($region\) )(\[$duration\] )]($style)'
@@ -356,10 +356,10 @@ fish_style_pwd_dir_length = 0
 use_logical_path = true
 format = "[$path ]($style)[$read_only]($read_only_style)"
 repo_root_format = "[ $before_root_path ]($before_repo_root_style)[$repo_root]($repo_root_style)[ $path ]($style)[$read_only]($read_only_style) "
-style = "bg:peach fg:crust"
+style = "bg:teal fg:crust"
 disabled = false
 read_only = "🔒"
-read_only_style = "bg:peach"
+read_only_style = "bg:teal"
 truncation_symbol = "…/"
 home_symbol = " \U000F0036 "
 use_os_path_sep = true
@@ -546,7 +546,7 @@ detect_env_vars = []
 [git_branch]
 format = "[$symbol$branch(:$remote_branch) ]($style)"
 symbol = " "
-style = "bg:yellow fg:base bold"
+style = "bg:blue fg:crust bold"
 truncation_length = 9223372036854775807
 truncation_symbol = "…"
 only_attached = false
@@ -558,7 +558,7 @@ disabled = false
 [git_commit]
 commit_hash_length = 7
 format = '[\($hash$tag\) ]($style)'
-style = "bg:yellow fg:base bold"
+style = "bg:blue fg:crust bold"
 only_detached = false
 disabled = true
 tag_symbol = "  "
@@ -581,13 +581,13 @@ cherry_pick = "CHERRY-PICKING"
 bisect = "BISECTING"
 am = "AM"
 am_or_rebase = "AM/REBASE"
-style = "bg:yellow fg:base bold"
+style = "bg:blue fg:crust bold"
 format = '\([$state( $progress_current/$progress_total)]($style)\) '
 disabled = false
 
 [git_status]
 format = '([\[$all_status$ahead_behind\] ]($style))'
-style = "bg:yellow fg:base bold"
+style = "bg:blue fg:crust bold"
 conflicted = "="
 ahead = "⇡"
 behind = "⇣"
@@ -703,7 +703,7 @@ ssh_symbol = " "
 trim_at = "."
 detect_env_vars = []
 format = "[$hostname ]($style)"
-style = "bg:red fg:crust"
+style = "bg:green fg:crust"
 disabled = false
 
 [hostname.aliases]
@@ -1235,7 +1235,7 @@ disabled = false
 [sudo]
 format = "[as $symbol ]($style)"
 symbol = " "
-style = "bg:red fg:crust bold"
+style = "bg:green fg:crust bold"
 allow_windows = false
 disabled = false
 
@@ -1282,8 +1282,8 @@ detect_folders = []
 [username]
 detect_env_vars = []
 format = "[$user]($style)"
-style_root = "bg:red fg:yellow bold"
-style_user = "bg:red fg:crust bold"
+style_root = "bg:red fg:crust bold"
+style_user = "bg:green fg:crust bold"
 show_always = true
 disabled = false
 

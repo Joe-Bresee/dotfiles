@@ -11,6 +11,7 @@
     let
         configuration = { pkgs, ... }:
         let
+            # Build Craft applications from their release DMGs.
             mkCraft = { name, version, hash }: pkgs.stdenv.mkDerivation {
                 pname = name;
                 inherit version;
@@ -35,6 +36,7 @@
                 '';
             };
 
+            # Applications distributed by Storytold.
             craftApps = [
                 (mkCraft { name = "photocraft";  version = "0.11.1"; hash = "sha256-kRTL9a2i+fqRtFZtBTJXkky9UOR3sgfqP99xiKTs+9M="; })
                 (mkCraft { name = "vectorcraft"; version = "0.13.1"; hash = "sha256-uTLDiSegB/MCGMTtQEpcSKP0FnTW5MVgpmLH/9vbcG8="; })
@@ -48,65 +50,84 @@
         in
         {
             nixpkgs.config.allowUnfree = true;
-            fonts.packages = [ 
-		pkgs.nerd-fonts.jetbrains-mono
-		pkgs.nerd-fonts.symbols-only
-	    ];
+            fonts.packages = [
+                # SF Mono is provided by macOS; install only the extra symbols.
+                pkgs.nerd-fonts.symbols-only
+            ];
 
+            # Packages are grouped by their primary use.
             environment.systemPackages = [
-		pkgs.basalt
-		pkgs.orbstack
+                # System inspection and utilities
+                pkgs.htop-vim
+                pkgs.basalt
+                pkgs.btop
+                pkgs.fastfetch
+                pkgs.tree
+                pkgs.eza
+
+                # Development tools
                 pkgs.pandoc
-                pkgs.antigravity-ide
-                pkgs.utm
                 pkgs.go
-                pkgs.kind
-                pkgs.neovim
                 pkgs.nodejs_22
+                (pkgs.python312.withPackages (ps: [ ps.pip ]))
+                pkgs.vscode
+                pkgs.antigravity-ide
                 pkgs.opencode
+                pkgs.git
+                pkgs.stow
+                pkgs.platformio-core
+                pkgs.bwbasic
+                pkgs.ffmpeg
+                pkgs.oxipng
+                pkgs.yt-dlp
+
+                # Virtualization and containers
+                pkgs.orbstack
+                pkgs.utm
                 pkgs.docker
+                pkgs.kind
                 pkgs.kubectl
                 pkgs.kubernetes-helm
                 pkgs.minikube
-                pkgs.oxipng
-                pkgs.bwbasic
-                pkgs.ffmpeg
-                pkgs.git
-                pkgs.yt-dlp
-                pkgs.btop
+                pkgs.k9s
+
+                # Shell and terminal workflow
+                pkgs.neovim
+                # Keep zellij off while testing tuiOS.
+                # pkgs.zellij
+                pkgs.tuios
                 pkgs.lazygit
-                pkgs.stow
-                pkgs.eza
+                pkgs.gh-dash
                 pkgs.starship
                 pkgs.fzf
                 pkgs.ripgrep
                 pkgs.fd
                 pkgs.zoxide
-                pkgs.vscode
-                pkgs.fastfetch
-                (pkgs.python312.withPackages (ps: [ ps.pip ]))
                 pkgs.pay-respects
-                pkgs.nicotine-plus
-                pkgs.gh-dash
-                pkgs.k9s
-                pkgs.taskwarrior3
-                pkgs.taskwarrior-tui
+
+                # Terminal applications
+                pkgs.kew
                 pkgs.discordo
                 pkgs.neomutt
                 pkgs.yazi
-                pkgs.kew
+                pkgs.taskwarrior3
+                pkgs.taskwarrior-tui
+                pkgs.w3m
+                pkgs.chafa
+                pkgs.moon-buggy
+
+                # Network and storage diagnostics
+                pkgs.nmap
+                pkgs.f3
+
+                # Messaging and account utilities
+                pkgs.nicotine-plus
                 pkgs.isync
                 pkgs.msmtp
                 pkgs.pass
-                pkgs.w3m
-                pkgs.chafa
-                pkgs.f3
-                pkgs.nmap
-                pkgs.platformio-core
-                pkgs.moon-buggy
-		        pkgs.tree
             ] ++ craftApps;
 
+            # Put packaged applications in a dedicated Applications folder.
             system.activationScripts.applications.text = ''
                 mkdir -p "/Applications/Nix Apps"
                 ${pkgs.lib.concatMapStrings (pkg: ''
@@ -116,26 +137,47 @@
                 '') craftApps}
             '';
 
+            # Window management
             services.aerospace = {
                 enable = true;
-		        settings = builtins.fromTOML (builtins.readFile ./aerospace.toml);
+	            settings = builtins.fromTOML (builtins.readFile ./aerospace.toml);
             };
 
+            # macOS preferences
             system.defaults.dock = {
                 expose-group-apps = true;
                 autohide = true;
+                show-recents = false;
+                tilesize = 54;
             };
-            system.defaults.NSGlobalDomain.NSWindowShouldDragOnGesture = true;
+            system.defaults.finder = {
+                AppleShowAllFiles = true;
+                FXEnableExtensionChangeWarning = false;
+                FXPreferredViewStyle = "clmv";
+                ShowPathbar = true;
+                ShowStatusBar = true;
+            };
+            system.defaults.NSGlobalDomain = {
+                AppleInterfaceStyle = "Dark";
+                NSAutomaticCapitalizationEnabled = false;
+                NSAutomaticPeriodSubstitutionEnabled = false;
+                NSAutomaticSpellingCorrectionEnabled = false;
+                NSWindowShouldDragOnGesture = true;
+            };
+            system.defaults.spaces.spans-displays = false;
 
+            # Shell and security
             programs.zsh.enable = true;
             security.pam.services.sudo_local.touchIdAuth = true;
 
+            # System identity and compatibility
             nix.enable = false;
             system.stateVersion = 5;
             system.primaryUser = "jkbresee";
             nixpkgs.hostPlatform = "aarch64-darwin";
             system.configurationRevision = self.rev or self.dirtyRev or null;
 
+            # GUI applications and formulae managed by Homebrew
             homebrew = {
                 enable = true;
                 onActivation = {
@@ -143,15 +185,18 @@
                     upgrade = true;
                     cleanup = "zap";
                 };
+                # Additional formula repositories
                 taps = [
                     "anthonymaley/musictui"
-		            "Sikarugir-App/sikarugir"
+                    "Sikarugir-App/sikarugir"
                     "magicmark/tap"
                 ];
+                # CLI formulae
                 brews = [
                     "anthonymaley/musictui/musictui"
                     "magicmark/tap/spacelist"
                 ];
+                # macOS applications
                 casks = [
                     "github-copilot-app"
                     "antigravity-cli"
@@ -167,7 +212,7 @@
                     "discord"
                     "raspberry-pi-imager"
                     "garmin-express"
-		            "orcaslicer"
+                    "orcaslicer"
                 ];
             };
         };

@@ -3,6 +3,7 @@
 -- See `:h mapleader`
 -- NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
 vim.g.mapleader = ' '
+vim.g.everforest_background = 'soft'
 
 -- OPTIONS
 --
@@ -90,6 +91,8 @@ vim.cmd('packadd! nohlsearch')
 
 -- Install third-party plugins via "vim.pack.add()".
 vim.pack.add({
+  -- Everforest colorscheme
+  'https://github.com/sainnhe/everforest',
   -- Quickstart configs for LSP
   'https://github.com/neovim/nvim-lspconfig',
   -- Fuzzy picker
@@ -101,6 +104,8 @@ vim.pack.add({
   -- Git integration
   'https://github.com/lewis6991/gitsigns.nvim',
 })
+
+vim.cmd.colorscheme('everforest')
 
 require('fzf-lua').setup { fzf_colors = true }
 require('mini.completion').setup {}

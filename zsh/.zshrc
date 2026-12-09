@@ -15,24 +15,24 @@ zinit light Aloxaf/fzf-tab
 bindkey '^[[A' up-line-or-search
 bindkey '^[[B' down-line-or-search
 
-# Command-line text styling
+# Command-line text styling (Everforest Dark Soft)
 typeset -gA ZSH_HIGHLIGHT_STYLES
-ZSH_HIGHLIGHT_STYLES[default]='fg=#6c7086,dim'
-ZSH_HIGHLIGHT_STYLES[command]='fg=#a6e3a1,bold'
-ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#f38ba8,dim'
-ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=#cba6f7,bold'
-ZSH_HIGHLIGHT_STYLES[alias]='fg=#89b4fa'
-ZSH_HIGHLIGHT_STYLES[builtin]='fg=#89b4fa'
-ZSH_HIGHLIGHT_STYLES[function]='fg=#89b4fa'
-ZSH_HIGHLIGHT_STYLES[comment]='fg=#6c7086,dim'
-ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=#f9e2af'
-ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=#f9e2af'
-ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]='fg=#f9e2af'
-ZSH_HIGHLIGHT_STYLES[back-quoted-argument]='fg=#f38ba8'
-ZSH_HIGHLIGHT_STYLES[redirection]='fg=#fab387'
-ZSH_HIGHLIGHT_STYLES[globbing]='fg=#fab387'
-ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=#94e2d5'
-ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=#94e2d5'
+ZSH_HIGHLIGHT_STYLES[default]='fg=#859289,dim'
+ZSH_HIGHLIGHT_STYLES[command]='fg=#A7C080,bold'
+ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#E67E80,dim'
+ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=#D699B6,bold'
+ZSH_HIGHLIGHT_STYLES[alias]='fg=#7FBBB3'
+ZSH_HIGHLIGHT_STYLES[builtin]='fg=#7FBBB3'
+ZSH_HIGHLIGHT_STYLES[function]='fg=#7FBBB3'
+ZSH_HIGHLIGHT_STYLES[comment]='fg=#7A8478,dim'
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=#DBBC7F'
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=#DBBC7F'
+ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]='fg=#DBBC7F'
+ZSH_HIGHLIGHT_STYLES[back-quoted-argument]='fg=#E67E80'
+ZSH_HIGHLIGHT_STYLES[redirection]='fg=#E69875'
+ZSH_HIGHLIGHT_STYLES[globbing]='fg=#E69875'
+ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=#83C092'
+ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=#83C092'
 
 
 # aliases
@@ -84,7 +84,12 @@ alias G="grep --color=auto -i"
 #kubectl
 alias k="kubectl"
 
-# fzf
+# fzf (Everforest Dark Soft)
+export FZF_DEFAULT_OPTS="\
+  --color=bg+:#3A464C,bg:#333C43,spinner:#83C092,hl:#E67E80 \
+  --color=fg:#D3C6AA,header:#E67E80,info:#D699B6,pointer:#A7C080 \
+  --color=marker:#A7C080,fg+:#D3C6AA,prompt:#D699B6,hl+:#E67E80 \
+  --color=selected-bg:#434F55,border:#4D5960,label:#9DA9A0"
 source <(fzf --zsh)
 
 # zoxide
