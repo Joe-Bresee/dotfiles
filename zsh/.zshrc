@@ -36,6 +36,7 @@ ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=#83C092'
 
 
 # aliases
+alias apps="tuis"
 alias spc="spacelist"
 quitapp() {
     if [[ -z "$1" ]]; then

@@ -8,4 +8,4 @@ stow \
     --target="${HOME:?HOME must be set}" \
     --ignore='^(default_config|starship_catpuccinmocha\.toml|extensions\.txt|install-extensions\.sh)$' \
     "$@" \
-    aerospace ghostty isync mailcap msmtp neomutt nvim opencode starship taskwarrior yazi zsh
+    aerospace basalt fastfetch gh-dash ghostty htop isync mailcap msmtp neomutt nvim opencode starship taskwarrior yazi zsh

@@ -1,0 +1,22 @@
+{
+  "author": "jkbresee",
+  "authorUsername": "jkbresee",
+  "version": "1",
+  "name": "Everforest Dark Soft",
+  "appearance": "dark",
+  "colors": {
+    "background": "#333C43",
+    "backgroundSecondary": "#293136",
+    "text": "#D3C6AA",
+    "selection": "#A7C080",
+    "loader": "#83C092",
+    "red": "#E67E80",
+    "orange": "#E69875",
+    "yellow": "#DBBC7F",
+    "green": "#A7C080",
+    "blue": "#7FBBB3",
+    "purple": "#D699B6",
+    "magenta": "#D699B6"
+  }
+}
+

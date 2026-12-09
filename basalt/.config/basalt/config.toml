@@ -1,0 +1,6 @@
+# Basalt configuration
+theme = "everforest-dark-soft"
+
+[symbols]
+preset = "unicode"
+

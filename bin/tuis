@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Interactive TUI app opener (Everforest Dark Soft fzf styling inherited from FZF_DEFAULT_OPTS)
+apps=(
+  "btop|System monitor (CPU, memory, network, processes)"
+  "htop|Interactive process viewer (htop-vim)"
+  "basalt|Obsidian / Markdown vault TUI"
+  "yazi|Terminal file manager"
+  "nvim|Neovim text editor"
+  "neomutt|Terminal email client"
+  "taskwarrior-tui|Taskwarrior task manager"
+  "lazygit|Git TUI"
+  "gh-dash|GitHub PRs & issues dashboard"
+  "k9s|Kubernetes cluster manager"
+  "lazydocker|Docker containers & compose TUI"
+  "harlequin|SQL IDE in the terminal"
+  "discordo|Discord terminal client"
+  "kew|Terminal music player"
+  "music|Terminal music player (musictui)"
+  "w3m|Text-based web browser"
+  "opencode|AI coding agent TUI"
+  "moon-buggy|Terminal moon-buggy game"
+  "fzf|Interactive fuzzy finder"
+)
+
+selection=$(printf '%s\n' "${apps[@]}" | \
+  awk -F'|' '{printf "%-18s %s\n", $1, $2}' | \
+  fzf --prompt="Launch TUI > " \
+      --header="Select an app (Enter to open)" \
+      --height=60% \
+      --layout=reverse \
+      --border=rounded)
+
+[ -z "${selection:-}" ] && exit 0
+cmd=$(awk '{print $1}' <<< "$selection")
+
+if [ -n "${TUIOS_PANE_ID:-}" ] && command -v tuios >/dev/null 2>&1; then
+  exec tuios new-window "$cmd" -- "$cmd"
+else
+  exec "$cmd"
+fi
+

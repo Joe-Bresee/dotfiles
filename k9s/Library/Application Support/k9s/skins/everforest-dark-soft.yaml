@@ -1,0 +1,87 @@
+# Everforest Dark Soft skin for k9s
+k9s:
+  body:
+    fgColor: "#D3C6AA"
+    bgColor: "#333C43"
+    logoColor: "#A7C080"
+  prompt:
+    fgColor: "#D3C6AA"
+    bgColor: "#293136"
+    suggestColor: "#7FBBB3"
+  info:
+    fgColor: "#E69875"
+    sectionColor: "#A7C080"
+  dialog:
+    fgColor: "#D3C6AA"
+    bgColor: "#3A464C"
+    buttonFgColor: "#333C43"
+    buttonBgColor: "#7FBBB3"
+    buttonFocusFgColor: "#333C43"
+    buttonFocusBgColor: "#A7C080"
+    labelFgColor: "#DBBC7F"
+    fieldFgColor: "#D3C6AA"
+  frame:
+    border:
+      fgColor: "#4D5960"
+      focusColor: "#A7C080"
+    menu:
+      fgColor: "#D3C6AA"
+      keyColor: "#83C092"
+      numKeyColor: "#DBBC7F"
+    crumbs:
+      fgColor: "#333C43"
+      bgColor: "#A7C080"
+      activeColor: "#83C092"
+    status:
+      newColor: "#83C092"
+      modifyColor: "#7FBBB3"
+      addColor: "#A7C080"
+      pendingColor: "#DBBC7F"
+      errorColor: "#E67E80"
+      highlightColor: "#E69875"
+      killColor: "#D699B6"
+      completedColor: "#859289"
+    title:
+      fgColor: "#D3C6AA"
+      bgColor: "#3A464C"
+      highlightColor: "#83C092"
+      counterColor: "#7FBBB3"
+      filterColor: "#D699B6"
+  views:
+    charts:
+      bgColor: "#333C43"
+      defaultDialColors:
+        - "#A7C080"
+        - "#E67E80"
+      defaultChartColors:
+        - "#7FBBB3"
+        - "#A7C080"
+    table:
+      fgColor: "#D3C6AA"
+      bgColor: "#333C43"
+      cursorFgColor: "#333C43"
+      cursorBgColor: "#A7C080"
+      markColor: "#DBBC7F"
+      header:
+        fgColor: "#83C092"
+        bgColor: "#333C43"
+        sorterColor: "#7FBBB3"
+    xray:
+      fgColor: "#D3C6AA"
+      bgColor: "#333C43"
+      cursorColor: "#434F55"
+      graphicColor: "#83C092"
+      showIcons: false
+    yaml:
+      keyColor: "#E67E80"
+      colonColor: "#859289"
+      valueColor: "#D3C6AA"
+    logs:
+      fgColor: "#D3C6AA"
+      bgColor: "#333C43"
+      indicator:
+        fgColor: "#D3C6AA"
+        bgColor: "#3A464C"
+        toggleOnColor: "#A7C080"
+        toggleOffColor: "#859289"
+

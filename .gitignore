@@ -7,6 +7,8 @@
 **/*.local.jsonc
 /raycast/.config/raycast/config.json
 /raycast/.config/raycast/ai/providers.yaml
+/raycast/.config/raycast/ai/providers.yaml.backup
 /raycast/.config/raycast/extensions/
+/raycast/.config/raycast/node-compile-cache/
 /opencode/.config/opencode/service.json
 /opencode/.config/opencode/node_modules/

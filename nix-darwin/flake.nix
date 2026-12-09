@@ -1,226 +1,266 @@
 {
-    description = "Joe's Darwin system flake";
+  description = "Joe's Darwin system flake";
 
-    inputs = {
-        nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-        nix-darwin.url = "github:LnL7/nix-darwin";
-        nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
-    };
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nix-darwin.url = "github:LnL7/nix-darwin";
+    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+  };
 
-    outputs = inputs@{ self, nixpkgs, nix-darwin, ... }:
+  outputs =
+    inputs@{
+      self,
+      nixpkgs,
+      nix-darwin,
+      ...
+    }:
     let
-        configuration = { pkgs, ... }:
+      configuration =
+        { pkgs, ... }:
         let
-            # Build Craft applications from their release DMGs.
-            mkCraft = { name, version, hash }: pkgs.stdenv.mkDerivation {
-                pname = name;
-                inherit version;
+          # Build Craft applications from their release DMGs.
+          mkCraft =
+            {
+              name,
+              version,
+              hash,
+            }:
+            pkgs.stdenv.mkDerivation {
+              pname = name;
+              inherit version;
 
-                __noChroot = true;
+              __noChroot = true;
 
-                src = pkgs.fetchurl {
-                    url = "https://github.com/storytold/${name}/releases/download/v${version}/${name}-${version}-macos-universal.dmg";
-                    inherit hash;
-                };
+              src = pkgs.fetchurl {
+                url = "https://github.com/storytold/${name}/releases/download/v${version}/${name}-${version}-macos-universal.dmg";
+                inherit hash;
+              };
 
-                unpackPhase = ''
-                    mkdir -p mnt
-                    /usr/bin/hdiutil attach -nobrowse -mountpoint mnt "$src"
-                    cp -r mnt/*.app .
-                    /usr/bin/hdiutil detach mnt
-                '';
+              unpackPhase = ''
+                mkdir -p mnt
+                /usr/bin/hdiutil attach -nobrowse -mountpoint mnt "$src"
+                cp -r mnt/*.app .
+                /usr/bin/hdiutil detach mnt
+              '';
 
-                installPhase = ''
-                    mkdir -p $out/Applications
-                    cp -r *.app "$out/Applications/"
-                '';
+              installPhase = ''
+                mkdir -p $out/Applications
+                cp -r *.app "$out/Applications/"
+              '';
             };
 
-            # Applications distributed by Storytold.
-            craftApps = [
-                (mkCraft { name = "photocraft";  version = "0.11.1"; hash = "sha256-kRTL9a2i+fqRtFZtBTJXkky9UOR3sgfqP99xiKTs+9M="; })
-                (mkCraft { name = "vectorcraft"; version = "0.13.1"; hash = "sha256-uTLDiSegB/MCGMTtQEpcSKP0FnTW5MVgpmLH/9vbcG8="; })
-                (mkCraft { name = "filmcraft";   version = "0.9.0";  hash = "sha256-1lSiO70DlWGmm8VTAgN2kEDKSWHiKCRau4Q3UlJtISQ="; })
-                (mkCraft { name = "lightcraft";  version = "0.9.1";  hash = "sha256-Xj/ed1XQ/Q+pERT8WO9RCTqBthd9zZrs4BQrTsEOHFo="; })
-                (mkCraft { name = "pdfcraft";    version = "0.9.0";  hash = "sha256-EWc4BFpoRj6xpGXm6u8iZpAqrGmqGhXkocFHLDHYq+k="; })
-                (mkCraft { name = "soundcraft";  version = "0.10.0"; hash = "sha256-U7Q012KwpNU541Qo60g4sD/RI+M7+5Pdbd/fsnSJ5Pg="; })
-                # effectcraft and designcraft: check their releases page for the
-                # version, then add them the same way.
-            ];
+          # Applications distributed by Storytold.
+          craftApps = [
+            (mkCraft {
+              name = "photocraft";
+              version = "0.11.1";
+              hash = "sha256-kRTL9a2i+fqRtFZtBTJXkky9UOR3sgfqP99xiKTs+9M=";
+            })
+            (mkCraft {
+              name = "vectorcraft";
+              version = "0.13.1";
+              hash = "sha256-uTLDiSegB/MCGMTtQEpcSKP0FnTW5MVgpmLH/9vbcG8=";
+            })
+            (mkCraft {
+              name = "filmcraft";
+              version = "0.9.0";
+              hash = "sha256-1lSiO70DlWGmm8VTAgN2kEDKSWHiKCRau4Q3UlJtISQ=";
+            })
+            (mkCraft {
+              name = "lightcraft";
+              version = "0.9.1";
+              hash = "sha256-Xj/ed1XQ/Q+pERT8WO9RCTqBthd9zZrs4BQrTsEOHFo=";
+            })
+            (mkCraft {
+              name = "pdfcraft";
+              version = "0.9.0";
+              hash = "sha256-EWc4BFpoRj6xpGXm6u8iZpAqrGmqGhXkocFHLDHYq+k=";
+            })
+            (mkCraft {
+              name = "soundcraft";
+              version = "0.10.0";
+              hash = "sha256-U7Q012KwpNU541Qo60g4sD/RI+M7+5Pdbd/fsnSJ5Pg=";
+            })
+            # effectcraft and designcraft: check their releases page for the
+            # version, then add them the same way.
+          ];
         in
         {
-            nixpkgs.config.allowUnfree = true;
-            fonts.packages = [
-                # SF Mono is provided by macOS; install only the extra symbols.
-                pkgs.nerd-fonts.symbols-only
+          nixpkgs.config.allowUnfree = true;
+          fonts.packages = [
+            # SF Mono is provided by macOS; install only the extra symbols.
+            pkgs.nerd-fonts.symbols-only
+          ];
+
+          # Packages are grouped by their primary use.
+          environment.systemPackages = [
+            # System inspection and utilities
+            pkgs.htop-vim
+            pkgs.basalt
+            pkgs.btop
+            pkgs.fastfetch
+            pkgs.tree
+            pkgs.eza
+
+            # Development tools
+            pkgs.pandoc
+            pkgs.go
+            pkgs.nodejs_22
+            (pkgs.python312.withPackages (ps: [ ps.pip ]))
+            pkgs.vscode
+            pkgs.antigravity-ide
+            pkgs.opencode
+            pkgs.git
+            pkgs.stow
+            pkgs.platformio-core
+            pkgs.bwbasic
+            pkgs.ffmpeg
+            pkgs.oxipng
+            pkgs.yt-dlp
+
+            # Virtualization and containers
+            pkgs.orbstack
+            pkgs.utm
+            pkgs.docker
+            pkgs.kind
+            pkgs.kubectl
+            pkgs.kubernetes-helm
+            pkgs.minikube
+            pkgs.k9s
+
+            # Shell and terminal workflow
+            pkgs.aerospace
+            pkgs.neovim
+            # Keep zellij off while testing tuiOS.
+            # pkgs.zellij
+            pkgs.tuios
+            pkgs.lazygit
+            pkgs.harlequin
+            pkgs.lazydocker
+            pkgs.nixfmt
+            pkgs.gh-dash
+            pkgs.starship
+            pkgs.fzf
+            pkgs.ripgrep
+            pkgs.fd
+            pkgs.zoxide
+            pkgs.pay-respects
+
+            # Terminal applications
+            pkgs.kew
+            pkgs.discordo
+            pkgs.neomutt
+            pkgs.yazi
+            pkgs.taskwarrior3
+            pkgs.taskwarrior-tui
+            pkgs.w3m
+            pkgs.chafa
+            pkgs.moon-buggy
+
+            # Network and storage diagnostics
+            pkgs.nmap
+            pkgs.f3
+
+            # Messaging and account utilities
+            pkgs.nicotine-plus
+            pkgs.isync
+            pkgs.msmtp
+            pkgs.pass
+          ]
+          ++ craftApps;
+
+          # Put packaged applications in a dedicated Applications folder.
+          system.activationScripts.applications.text = ''
+            mkdir -p "/Applications/Nix Apps"
+            ${pkgs.lib.concatMapStrings (pkg: ''
+              for app in "${pkg}"/Applications/*.app; do
+                  ln -sfn "$app" "/Applications/Nix Apps/$(basename "$app")"
+              done
+            '') craftApps}
+          '';
+
+          # Window management (AeroSpace is in environment.systemPackages and
+          # configured via ~/.aerospace.toml so `renix` does not restart it)
+          # services.sketchybar.enable = true;
+
+          # macOS preferences
+          system.defaults.dock = {
+            expose-group-apps = true;
+            autohide = true;
+            show-recents = false;
+            tilesize = 54;
+          };
+          system.defaults.finder = {
+            AppleShowAllFiles = true;
+            FXEnableExtensionChangeWarning = false;
+            FXPreferredViewStyle = "clmv";
+            ShowPathbar = true;
+            ShowStatusBar = true;
+          };
+          system.defaults.NSGlobalDomain = {
+            AppleInterfaceStyle = "Dark";
+            NSAutomaticCapitalizationEnabled = false;
+            NSAutomaticPeriodSubstitutionEnabled = false;
+            NSAutomaticSpellingCorrectionEnabled = false;
+            NSWindowShouldDragOnGesture = true;
+          };
+          system.defaults.spaces.spans-displays = false;
+
+          # Shell and security
+          programs.zsh.enable = true;
+          security.pam.services.sudo_local.touchIdAuth = true;
+
+          # System identity and compatibility
+          nix.enable = false;
+          system.stateVersion = 5;
+          system.primaryUser = "jkbresee";
+          nixpkgs.hostPlatform = "aarch64-darwin";
+          system.configurationRevision = self.rev or self.dirtyRev or null;
+
+          # GUI applications and formulae managed by Homebrew
+          homebrew = {
+            enable = true;
+            onActivation = {
+              autoUpdate = true;
+              upgrade = true;
+              cleanup = "zap";
+            };
+            # Additional formula repositories
+            taps = [
+              "anthonymaley/musictui"
+              "Sikarugir-App/sikarugir"
+              "magicmark/tap"
             ];
-
-            # Packages are grouped by their primary use.
-            environment.systemPackages = [
-                # System inspection and utilities
-                pkgs.htop-vim
-                pkgs.basalt
-                pkgs.btop
-                pkgs.fastfetch
-                pkgs.tree
-                pkgs.eza
-
-                # Development tools
-                pkgs.pandoc
-                pkgs.go
-                pkgs.nodejs_22
-                (pkgs.python312.withPackages (ps: [ ps.pip ]))
-                pkgs.vscode
-                pkgs.antigravity-ide
-                pkgs.opencode
-                pkgs.git
-                pkgs.stow
-                pkgs.platformio-core
-                pkgs.bwbasic
-                pkgs.ffmpeg
-                pkgs.oxipng
-                pkgs.yt-dlp
-
-                # Virtualization and containers
-                pkgs.orbstack
-                pkgs.utm
-                pkgs.docker
-                pkgs.kind
-                pkgs.kubectl
-                pkgs.kubernetes-helm
-                pkgs.minikube
-                pkgs.k9s
-
-                # Shell and terminal workflow
-                pkgs.neovim
-                # Keep zellij off while testing tuiOS.
-                # pkgs.zellij
-                pkgs.tuios
-                pkgs.lazygit
-                pkgs.gh-dash
-                pkgs.starship
-                pkgs.fzf
-                pkgs.ripgrep
-                pkgs.fd
-                pkgs.zoxide
-                pkgs.pay-respects
-
-                # Terminal applications
-                pkgs.kew
-                pkgs.discordo
-                pkgs.neomutt
-                pkgs.yazi
-                pkgs.taskwarrior3
-                pkgs.taskwarrior-tui
-                pkgs.w3m
-                pkgs.chafa
-                pkgs.moon-buggy
-
-                # Network and storage diagnostics
-                pkgs.nmap
-                pkgs.f3
-
-                # Messaging and account utilities
-                pkgs.nicotine-plus
-                pkgs.isync
-                pkgs.msmtp
-                pkgs.pass
-            ] ++ craftApps;
-
-            # Put packaged applications in a dedicated Applications folder.
-            system.activationScripts.applications.text = ''
-                mkdir -p "/Applications/Nix Apps"
-                ${pkgs.lib.concatMapStrings (pkg: ''
-                    for app in "${pkg}"/Applications/*.app; do
-                        ln -sfn "$app" "/Applications/Nix Apps/$(basename "$app")"
-                    done
-                '') craftApps}
-            '';
-
-            # Window management
-            services.aerospace = {
-                enable = true;
-	            settings = builtins.fromTOML (builtins.readFile ./aerospace.toml);
-            };
-
-            # macOS preferences
-            system.defaults.dock = {
-                expose-group-apps = true;
-                autohide = true;
-                show-recents = false;
-                tilesize = 54;
-            };
-            system.defaults.finder = {
-                AppleShowAllFiles = true;
-                FXEnableExtensionChangeWarning = false;
-                FXPreferredViewStyle = "clmv";
-                ShowPathbar = true;
-                ShowStatusBar = true;
-            };
-            system.defaults.NSGlobalDomain = {
-                AppleInterfaceStyle = "Dark";
-                NSAutomaticCapitalizationEnabled = false;
-                NSAutomaticPeriodSubstitutionEnabled = false;
-                NSAutomaticSpellingCorrectionEnabled = false;
-                NSWindowShouldDragOnGesture = true;
-            };
-            system.defaults.spaces.spans-displays = false;
-
-            # Shell and security
-            programs.zsh.enable = true;
-            security.pam.services.sudo_local.touchIdAuth = true;
-
-            # System identity and compatibility
-            nix.enable = false;
-            system.stateVersion = 5;
-            system.primaryUser = "jkbresee";
-            nixpkgs.hostPlatform = "aarch64-darwin";
-            system.configurationRevision = self.rev or self.dirtyRev or null;
-
-            # GUI applications and formulae managed by Homebrew
-            homebrew = {
-                enable = true;
-                onActivation = {
-                    autoUpdate = true;
-                    upgrade = true;
-                    cleanup = "zap";
-                };
-                # Additional formula repositories
-                taps = [
-                    "anthonymaley/musictui"
-                    "Sikarugir-App/sikarugir"
-                    "magicmark/tap"
-                ];
-                # CLI formulae
-                brews = [
-                    "anthonymaley/musictui/musictui"
-                    "magicmark/tap/spacelist"
-                ];
-                # macOS applications
-                casks = [
-                    "github-copilot-app"
-                    "antigravity-cli"
-                    "Sikarugir-App/sikarugir/sikarugir"
-                    "the-unarchiver"
-                    "drawio"
-                    "brave-browser"
-                    "obsidian"
-                    "ghostty"
-                    "raycast"
-                    "github"
-                    "calibre"
-                    "discord"
-                    "raspberry-pi-imager"
-                    "garmin-express"
-                    "orcaslicer"
-                ];
-            };
+            # CLI formulae
+            brews = [
+              "anthonymaley/musictui/musictui"
+              "magicmark/tap/spacelist"
+            ];
+            # macOS applications
+            casks = [
+              "github-copilot-app"
+              "antigravity-cli"
+              "Sikarugir-App/sikarugir/sikarugir"
+              "the-unarchiver"
+              "drawio"
+              "brave-browser"
+              "obsidian"
+              "ghostty"
+              "raycast"
+              "github"
+              "calibre"
+              "discord"
+              "raspberry-pi-imager"
+              "garmin-express"
+              "orcaslicer"
+            ];
+          };
         };
     in
     {
-        darwinConfigurations."Joes-MacBook-Pro" = nix-darwin.lib.darwinSystem {
-            system = "aarch64-darwin";
-            modules = [ configuration ];
-        };
+      darwinConfigurations."Joes-MacBook-Pro" = nix-darwin.lib.darwinSystem {
+        system = "aarch64-darwin";
+        modules = [ configuration ];
+      };
     };
 }

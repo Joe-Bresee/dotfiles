@@ -1,0 +1,26 @@
+{
+  "id": "everforest_dark_soft",
+  "display_name": "Everforest Dark Soft",
+  "dark": true,
+  "fg": "#D3C6AA",
+  "bg": "#333C43",
+  "selection_bg": "#434F55",
+  "cursor": "#D3C6AA",
+  "black": "#3A464C",
+  "red": "#E67E80",
+  "green": "#A7C080",
+  "yellow": "#DBBC7F",
+  "blue": "#7FBBB3",
+  "purple": "#D699B6",
+  "cyan": "#83C092",
+  "white": "#D3C6AA",
+  "bright_black": "#4D5960",
+  "bright_red": "#E67E80",
+  "bright_green": "#A7C080",
+  "bright_yellow": "#DBBC7F",
+  "bright_blue": "#7FBBB3",
+  "bright_purple": "#D699B6",
+  "bright_cyan": "#83C092",
+  "bright_white": "#D3C6AA"
+}
+

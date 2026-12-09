@@ -17,7 +17,7 @@ after-startup-command = [
     'exec-and-forget sleep 5; aerospace workspace 1-term',
 ]
 
-start-at-login = false
+start-at-login = true
 auto-reload-config = false
 
 enable-normalization-flatten-containers = true
@@ -65,6 +65,8 @@ on-window-detected = [
     { if = { app-id = 'com.apple.mail' }, run = 'move-node-to-workspace 7-comms' },
     { if = { app-id = 'com.apple.MobileSMS' }, run = 'move-node-to-workspace 7-comms' },
     { if = { app-id = 'com.apple.iCal' }, run = 'move-node-to-workspace 8-cal' },
+    { if = { app-id = 'com.apple.Music' }, run = 'move-node-to-workspace 05-bg' },
+    { if = { app-id = 'com.apple.iBooksX' }, run = 'move-node-to-workspace 05-bg' },
 ]
 
 [workspace-to-monitor-force-assignment]
