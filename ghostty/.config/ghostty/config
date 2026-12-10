@@ -45,3 +45,12 @@ window-padding-balance = true
 
 # Let macOS Option act as Alt so Opt+1..9, Opt+Space, and Opt+Esc work in TUIOS
 macos-option-as-alt = true
+
+#Trigger whena  command finishes: never, unfocused, always
+notify-on-command-finish = unfocused
+
+#notification style: bell, notify, both
+notify-on-command-finish-action = bell,notify
+notify-on-command-finish-after = 5s
+#control what bell does on macOS (system, audio, attention, title, border)
+bell-features = audio,attention
