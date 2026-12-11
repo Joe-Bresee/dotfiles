@@ -14,4 +14,5 @@
 /opencode/.config/opencode/node_modules/
 .config/calinator/*.db
 .config/calinator/*.sqlite*
-.config/browsh/firefox_profile/
+browsh/.config/browsh/firefox_profile/
+debug.log

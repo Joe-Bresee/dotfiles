@@ -14,7 +14,7 @@ path = "/opt/homebrew/bin/firefox"
 use-existing = false
 with-gui = false
 
-profile = "/Users/jkbresee/.config/browsh/firefox-profile"
+profile = "/Users/jkbresee/.cache/browsh/firefox-profile"
 
 # Custom Firefox about:config preferences injected into Browsh's profile
 [firefox.preferences]
