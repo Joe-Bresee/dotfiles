@@ -12,3 +12,6 @@
 /raycast/.config/raycast/node-compile-cache/
 /opencode/.config/opencode/service.json
 /opencode/.config/opencode/node_modules/
+.config/calinator/*.db
+.config/calinator/*.sqlite*
+.config/browsh/firefox_profile/

@@ -18,6 +18,32 @@
       configuration =
         { pkgs, ... }:
         let
+          # Build the calinator application from its GitHub source.
+          calinator = pkgs.rustPlatform.buildRustPackage {
+            pname = "calinator";
+            version = "0.2.4";
+
+            src = pkgs.fetchFromGitHub {
+              owner = "smanookian";
+              repo = "calinator";
+              rev = "main";
+              hash = "sha256-t+LD23/Al2rIpdzi037yW1qXdtitiQvjoiQ+XeRH12w=";
+            };
+
+            cargoHash = "sha256-CWo2Qrl3jBCIShouBEmaCGlKIS0f0c8IKncEQXLxowk=";
+
+            nativeBuildInputs = with pkgs; [
+              pkg-config
+            ];
+
+            buildInputs = with pkgs; [
+              openssl
+              sqlite
+            ];
+
+            doCheck = false;
+          };
+
           # Build Craft applications from their release DMGs.
           mkCraft =
             {
@@ -81,8 +107,6 @@
               version = "0.10.0";
               hash = "sha256-U7Q012KwpNU541Qo60g4sD/RI+M7+5Pdbd/fsnSJ5Pg=";
             })
-            # effectcraft and designcraft: check their releases page for the
-            # version, then add them the same way.
           ];
         in
         {
@@ -147,6 +171,10 @@
             pkgs.pay-respects
 
             # Terminal applications
+            calinator
+            pkgs.lynx
+            pkgs.browsh
+            pkgs.brotli #helper for lynx: decompresses brotli-compressed data
             pkgs.kew
             pkgs.discordo
             pkgs.neomutt
@@ -244,6 +272,7 @@
               "the-unarchiver"
               "drawio"
               "brave-browser"
+              "firefox"
               "obsidian"
               "ghostty"
               "raycast"

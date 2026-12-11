@@ -129,4 +129,9 @@ function transient-prompt() {
     PROMPT="$SAVED_PROMPT" RPROMPT="" zle .reset-prompt
 }
 
+# Ensure lynx follows XDG base directories for configuration files
+export LYNX_CFG="$HOME/.config/lynx/lynx.cfg"
+export LYNX_LSS="$HOME/.config/lynx/lynx.lss"
+export WWW_HOME="https://lite.duckduckgo.com/lite"
+
 export PATH="$HOME/.local/bin:$PATH"

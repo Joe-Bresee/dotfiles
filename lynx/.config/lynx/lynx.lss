@@ -1,0 +1,42 @@
+# Everforest-mapped Lynx Style Sheet (uses Ghostty ANSI palette)
+default:normal:lightgray:default
+normal:normal:lightgray:default
+
+# Links & Active Selection
+alink:reverse:green:default
+link:normal:cyan:default
+link.green:bold:brightgreen:default
+link.blue:normal:blue:default
+link.red:normal:red:default
+
+# Headings & Structural Text
+h1:bold:green:default
+h2:bold:brightgreen:default
+h3:bold:yellow:default
+h4:bold:cyan:default
+h5:bold:blue:default
+h6:bold:magenta:default
+
+# Inline Formatting & Code
+em:italic:yellow:default
+strong:bold:brightred:default
+b:bold:white:default
+i:italic:yellow:default
+u:underline:cyan:default
+tt:normal:green:default
+code:normal:green:default
+pre:normal:lightgray:default
+blockquote:normal:gray:default
+
+# Forms, Inputs & Status Bars
+input:normal:white:gray
+input.submit:bold:black:green
+input.reset:bold:black:red
+textarea:normal:white:gray
+select:normal:cyan:default
+option:normal:lightgray:default
+
+# Lynx Chrome (Statusline, Whereis Search, Prompts)
+status:reverse:green:default
+whereis:reverse:yellow:default
+prompt:bold:yellow:default

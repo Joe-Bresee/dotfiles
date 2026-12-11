@@ -1,0 +1,4 @@
+time=2026-12-10T18:13:51.053-07:00 level=INFO msg="Looking in /Users/jkbresee/Library/Application Support/browsh/config.toml for config."
+time=2026-12-10T18:13:51.054-07:00 level=INFO msg="Attempting to connect to Firefox Marionette"
+time=2026-12-10T18:13:51.054-07:00 level=INFO msg="Starting Firefox in headless mode"
+time=2026-12-10T18:13:51.094-07:00 level=ERROR msg="shutting down" errorStack="*errors.errorString Firefox binary not found: /Applications/Firefox.app/Contents/MacOS/firefox\ngithub.com/browsh-org/browsh/interfacer/src/browsh/firefox.go:120 (0x10289c8a4)\ngithub.com/browsh-org/browsh/interfacer/src/browsh/firefox.go:65 (0x10289c1e4)\nruntime/asm_arm64.s:1039 (0x1025f8614)\n"

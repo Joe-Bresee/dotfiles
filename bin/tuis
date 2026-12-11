@@ -22,6 +22,8 @@ apps=(
   "opencode|AI coding agent TUI"
   "moon-buggy|Terminal moon-buggy game"
   "fzf|Interactive fuzzy finder"
+  "lynx|Text-based web browser"
+  "calinator|Calendar TUI"
 )
 
 selection=$(printf '%s\n' "${apps[@]}" | \

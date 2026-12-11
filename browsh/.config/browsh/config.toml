@@ -1,0 +1,32 @@
+# Initial page opened when running bare `browsh`
+startup-url = "https://lite.duckduckgo.com/lite/"
+
+# Base URL prepended when typing a non-URL search term in the address bar
+default_search_engine_base = "https://duckduckgo.com/?q="
+
+# Display & rendering
+monochrome = false
+use-experimental-scroll-logic = true
+
+# Firefox binary and profile behavior
+[firefox]
+path = "/opt/homebrew/bin/firefox"
+use-existing = false
+with-gui = false
+
+profile = "/Users/jkbresee/.config/browsh/firefox-profile"
+
+# Custom Firefox about:config preferences injected into Browsh's profile
+[firefox.preferences]
+"browser.startup.homepage" = "https://lite.duckduckgo.com/lite/"
+"privacy.donottrackheader.enabled" = true
+
+# Terminal UI & framerate
+[browsh]
+custom_css = ""
+
+[tty]
+# Lowering fps (default 30) reduces CPU usage on heavy pages
+fps = 30
+# Disable mouse capture if you prefer native Ghostty text selection
+use-mouse = true
