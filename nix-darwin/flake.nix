@@ -146,7 +146,7 @@
             pkgs.opencode
             pkgs.pi-coding-agent
             pkgs.atuin
-            pkgs.openclaw
+            # pkgs.openclaw !!!marked as insecure
             (pkgs.writeShellScriptBin "freebuff" '' exec ${pkgs.nodejs}/bin/npx --yes freebuff@latest "$@"'')
 
 
