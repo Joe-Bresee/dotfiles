@@ -19,10 +19,10 @@ Apply the curated set of Stow packages with:
 
 Preview the Stow changes first with `./bin/stow --simulate --verbose`. The
 helper deliberately lists packages instead of globbing every directory, and
-ignores auxiliary files that are not home-directory configuration. It does not
-install `btop` or `vscode`, whose current settings files are regular files in
-their destination locations; back those up and link them deliberately if you
-want them Stow-managed.
+ignores auxiliary files that are not home-directory configuration. All
+config packages are Stow-managed, including `btop` and `vscode`. If VS Code
+replaces its `settings.json` symlink with a regular file (atomic save),
+remove the file and re-run `./bin/stow` to restore the link.
 
 Nix-Darwin reads `nix-darwin/aerospace.toml`, the single AeroSpace config
 source. The Stow package path `aerospace/.aerospace.toml` links to that file.

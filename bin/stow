@@ -9,4 +9,4 @@ stow \
     --dotfiles \
     --ignore='^(default_config|starship_catpuccinmocha\.toml|extensions\.txt|install-extensions\.sh)$' \
     "$@" \
-    aerospace agents basalt browsh calinator fastfetch gh-dash ghostty htop isync lynx macos mailcap msmtp neomutt nvim opencode pi starship taskwarrior yazi zsh
+    aerospace agents basalt browsh btop calinator fastfetch gh-dash ghostty htop isync k9s lazygit lynx macos mailcap msmtp neomutt nvim opencode pi starship taskwarrior tuios vscode yazi zsh
