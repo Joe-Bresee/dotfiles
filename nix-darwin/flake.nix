@@ -131,10 +131,9 @@
             pkgs.go
             pkgs.nodejs_22
             (pkgs.python312.withPackages (ps: [ ps.pip ]))
-		pkgs.libreoffice-bin
+            pkgs.libreoffice-bin
             pkgs.vscode
             pkgs.antigravity-ide
-            pkgs.opencode
             pkgs.git
             pkgs.stow
             pkgs.platformio-core
@@ -142,6 +141,14 @@
             pkgs.ffmpeg
             pkgs.oxipng
             pkgs.yt-dlp
+
+            # AI tools
+            pkgs.opencode
+            pkgs.pi-coding-agent
+            pkgs.atuin
+            pkgs.openclaw
+            (pkgs.writeShellScriptBin "freebuff" '' exec ${pkgs.nodejs}/bin/npx --yes freebuff@latest "$@"'')
+
 
             # Virtualization and containers
             pkgs.orbstack
