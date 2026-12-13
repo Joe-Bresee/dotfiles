@@ -131,6 +131,7 @@
             pkgs.go
             pkgs.nodejs_22
             (pkgs.python312.withPackages (ps: [ ps.pip ]))
+		pkgs.libreoffice-bin
             pkgs.vscode
             pkgs.antigravity-ide
             pkgs.opencode
