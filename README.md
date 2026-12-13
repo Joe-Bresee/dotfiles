@@ -44,7 +44,14 @@ source. The Stow package path `aerospace/.aerospace.toml` links to that file.
   existing shell history and agent threads.
 - Pi's settings are in `pi/dot-pi/agent/settings.json` (stowed with
   `--dotfiles` as `~/.pi/agent/settings.json`); keep `auth.json`,
-  `models-store.json`, and `sessions/` untracked.
+  `models-store.json`, and `sessions/` untracked. Pi packages are pinned in
+  its `packages` list there; on rebuild, a nix-darwin activation script
+  installs any missing ones for the primary user (Pi also reconciles them
+  itself on startup).
+- Agent skills live in `agents/dot-agents/skills/` (stowed as
+  `~/.agents/skills/`), installed from the Brave `config/skills` bookmarks.
+  Pi discovers that directory by default; OpenCode is pointed at it via
+  `skills.paths` in `opencode/.config/opencode/opencode.jsonc`.
 - Nicotine+'s config is `nicotine/config.template` with the Soulseek
   password replaced by `__NICOTINE_PASSWORD__`. Render the live config with
   `NICOTINE_PASSWORD=... ./nicotine/render-config.sh`.

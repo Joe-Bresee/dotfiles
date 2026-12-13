@@ -215,6 +215,22 @@
             '') craftApps}
           '';
 
+          # Reconcile Pi packages declared in ~/.pi/agent/settings.json
+          # (stow-managed from dotfiles/pi). Pinned specs mirror that file;
+          # pi also auto-installs missing packages on startup, so failures
+          # here (e.g. offline) are non-fatal.
+          system.activationScripts.piPackages.text = ''
+            pi_pkgs="billion-context@0.1.219 pi-mcp-adapter@7.0.1 modern-web-guidance@1.0.4 pi-sleep-agent@0.8.29 pi-web-access@0.48.0 openwiki@0.9.0 pi-claude-bridge@0.13.3 @onkernel/browser-loop@0.12.1"
+            for spec in $pi_pkgs; do
+              name=''${spec%@*}
+              dir="/Users/jkbresee/.pi/agent/npm/node_modules/$name"
+              if [ ! -d "$dir" ]; then
+                echo "Installing pi package $spec ..."
+                /usr/bin/sudo -H -u jkbresee ${pkgs.pi-coding-agent}/bin/pi install "npm:$spec" >/dev/null 2>&1 || echo "warning: failed to install pi package $spec" >&2
+              fi
+            done
+          '';
+
           # Window management (AeroSpace is in environment.systemPackages and
           # configured via ~/.aerospace.toml so `renix` does not restart it)
           # services.sketchybar.enable = true;

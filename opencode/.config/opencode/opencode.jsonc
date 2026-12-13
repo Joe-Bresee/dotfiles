@@ -1,6 +1,11 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "google/gemini-2.5-flash",
+  "skills": {
+    "paths": [
+      "{env:HOME}/.agents/skills"
+    ]
+  },
   "provider": {
     "mlx-qwen": {
       "npm": "@ai-sdk/openai-compatible",

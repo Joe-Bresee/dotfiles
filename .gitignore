@@ -22,3 +22,5 @@ debug.log
 /pi/dot-pi/agent/sessions/
 /pi/dot-pi/agent/mcp-auth.json
 /pi/dot-pi/agent/mcp.log*
+/pi/dot-pi/agent/npm/
+result

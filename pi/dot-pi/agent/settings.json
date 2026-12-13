@@ -381,5 +381,18 @@
     "openrouter/qwen/qwen4-max",
     "openrouter/tencent/hy4-flash",
     "openrouter/thinkingmachines/inkling-2-small"
+  ],
+  "packages": [
+    "npm:billion-context@0.1.219",
+    "npm:pi-mcp-adapter@7.0.1",
+    "npm:modern-web-guidance@1.0.4",
+    "npm:pi-sleep-agent@0.8.29",
+    "npm:pi-web-access@0.48.0",
+    "npm:openwiki@0.9.0",
+    "npm:pi-claude-bridge@0.13.3",
+    "npm:@onkernel/browser-loop@0.12.1"
+  ],
+  "extensions": [
+    "-builtin:mcp"
   ]
 }
