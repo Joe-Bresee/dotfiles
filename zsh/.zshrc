@@ -135,3 +135,5 @@ export LYNX_LSS="$HOME/.config/lynx/lynx.lss"
 export WWW_HOME="https://lite.duckduckgo.com/lite"
 
 export PATH="$HOME/.local/bin:$PATH"
+
+eval "$(atuin init zsh)"

@@ -20,3 +20,5 @@ debug.log
 /pi/dot-pi/agent/auth.json
 /pi/dot-pi/agent/models-store.json
 /pi/dot-pi/agent/sessions/
+/pi/dot-pi/agent/mcp-auth.json
+/pi/dot-pi/agent/mcp.log*

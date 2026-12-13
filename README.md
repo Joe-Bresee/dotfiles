@@ -35,6 +35,13 @@ source. The Stow package path `aerospace/.aerospace.toml` links to that file.
   The Gemini key is read from `~/.secrets/gemini-api-key`; the MCP toolkit path
   uses `$HOME` interpolation. Keep service credentials and generated
   `node_modules` out of this repository.
+- Atuin is local-only (sync off). Shell init lives in `zsh/.zshrc` and
+  `bash/.bashrc`; agent command capture is `opencode/.config/opencode/plugins/atuin.ts`
+  and `pi/dot-pi/agent/extensions/atuin.ts`, and both agents search history over
+  MCP (`atuin mcp`, configured in OpenCode's `opencode.jsonc` and
+  `pi/dot-pi/agent/mcp.json`). On a fresh machine, run
+  `atuin setup --yes --sync off` once to create the database and import
+  existing shell history and agent threads.
 - Pi's settings are in `pi/dot-pi/agent/settings.json` (stowed with
   `--dotfiles` as `~/.pi/agent/settings.json`); keep `auth.json`,
   `models-store.json`, and `sessions/` untracked.

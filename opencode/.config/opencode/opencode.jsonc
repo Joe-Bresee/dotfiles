@@ -21,6 +21,14 @@
     }
   },
   "mcp": {
+    "atuin": {
+      "type": "local",
+      "command": [
+        "atuin",
+        "mcp"
+      ],
+      "enabled": true
+    },
     "generic-agent-toolkit": {
       "type": "local",
       "command": [
