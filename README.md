@@ -35,6 +35,12 @@ source. The Stow package path `aerospace/.aerospace.toml` links to that file.
   The Gemini key is read from `~/.secrets/gemini-api-key`; the MCP toolkit path
   uses `$HOME` interpolation. Keep service credentials and generated
   `node_modules` out of this repository.
+- Pi's settings are in `pi/dot-pi/agent/settings.json` (stowed with
+  `--dotfiles` as `~/.pi/agent/settings.json`); keep `auth.json`,
+  `models-store.json`, and `sessions/` untracked.
+- Nicotine+'s config is `nicotine/config.template` with the Soulseek
+  password replaced by `__NICOTINE_PASSWORD__`. Render the live config with
+  `NICOTINE_PASSWORD=... ./nicotine/render-config.sh`.
 - `raycast/providers.yaml.template` is based on the current local model
   providers. Render it with `envsubst` after setting the endpoint and API-key
   variables in your local environment. Keep the rendered

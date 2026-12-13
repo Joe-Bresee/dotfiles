@@ -16,3 +16,7 @@
 .config/calinator/*.sqlite*
 browsh/.config/browsh/firefox_profile/
 debug.log
+/.freebuff/
+/pi/dot-pi/agent/auth.json
+/pi/dot-pi/agent/models-store.json
+/pi/dot-pi/agent/sessions/

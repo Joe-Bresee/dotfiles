@@ -6,6 +6,7 @@ repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 stow \
     --dir="$repo_dir" \
     --target="${HOME:?HOME must be set}" \
+    --dotfiles \
     --ignore='^(default_config|starship_catpuccinmocha\.toml|extensions\.txt|install-extensions\.sh)$' \
     "$@" \
-    aerospace basalt fastfetch gh-dash ghostty htop isync macos mailcap msmtp neomutt nvim opencode starship taskwarrior yazi zsh
+    aerospace agents basalt browsh calinator fastfetch gh-dash ghostty htop isync lynx macos mailcap msmtp neomutt nvim opencode pi starship taskwarrior yazi zsh
