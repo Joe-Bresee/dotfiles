@@ -1,33 +1,42 @@
-return {
-  -- Quickstart configs for LSP
-  { 'neovim/nvim-lspconfig' },
+local servers = {
+  'lua_ls',   -- Lua
+  'vimls',    -- Vimscript
+  'pyright',  -- Python
+  'gopls',    -- Go
+  'nil_ls',   -- Nix
+  'taplo',    -- TOML
+  'yamlls',   -- YAML
+  'jsonls',   -- JSON
+  'marksman', -- Markdown
+}
 
+return {
   -- Autocompletion
   {
     'nvim-mini/mini.completion',
     opts = {},
   },
 
-  --mason
+  -- Mason
   {
-    "williamboman/mason.nvim",
-    config = function()
-      require("mason").setup()
-    end
-  },
-  { 
-    "williamboman/mason-lspconfig.nvim",
-    config = function()
-      require("mason-lspconfig").setup({
-        ensure_installed = { "lua_ls", }
-      })
-    end
+    'williamboman/mason.nvim',
+    opts = {},
   },
   {
-    "neovim/nvim-lspconfig",
+    'williamboman/mason-lspconfig.nvim',
+    dependencies = { 'williamboman/mason.nvim' },
+    opts = {
+      ensure_installed = servers,
+    },
+  },
+
+  -- Quickstart configs for LSP
+  {
+    'neovim/nvim-lspconfig',
+    dependencies = { 'williamboman/mason-lspconfig.nvim' },
     config = function()
-      vim.lsp.enable("lua_ls")
+      vim.lsp.enable(servers)
+      vim.keymap.set('n', 'K', vim.lsp.buf.hover, { desc = 'LSP hover' })
     end,
   },
 }
-
