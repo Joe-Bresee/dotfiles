@@ -10,7 +10,10 @@ return {
     keys = {
       { '<C-p>', '<cmd>Telescope find_files<CR>', desc = 'Find files' },
       { '<leader>ff', '<cmd>Telescope find_files<CR>', desc = 'Find files' },
+      { '<leader>fh', '<cmd>Telescope oldfiles<CR>', desc = 'Recently opened files' },
+      { '<leader>fr', '<cmd>Telescope oldfiles only_cwd=true<CR>', desc = 'Frecency/MRU (cwd)' },
       { '<leader>fg', '<cmd>Telescope live_grep<CR>', desc = 'Search text' },
+      { '<leader>fm', '<cmd>Telescope marks<CR>', desc = 'Jump to bookmarks' },
       { '<leader>fb', '<cmd>Telescope buffers<CR>', desc = 'Find open buffers' },
     },
     config = function()
@@ -54,9 +57,11 @@ return {
     },
     init = function()
       vim.api.nvim_create_autocmd('VimEnter', {
-        desc = 'Open Neo-tree on startup',
+        desc = 'Open Neo-tree on startup when opening a file or directory',
         callback = function()
-          vim.cmd('Neotree show')
+          if vim.fn.argc() > 0 then
+            vim.cmd('Neotree show')
+          end
         end,
       })
     end,
@@ -66,6 +71,22 @@ return {
   {
     'stevearc/quicker.nvim',
     opts = {},
+  },
+
+  -- Session management
+  {
+    'folke/persistence.nvim',
+    event = 'BufReadPre',
+    opts = {},
+    keys = {
+      {
+        '<leader>sl',
+        function()
+          require('persistence').load({ last = true })
+        end,
+        desc = 'Open last session',
+      },
+    },
   },
 }
 

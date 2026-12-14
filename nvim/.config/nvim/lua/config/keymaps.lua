@@ -22,7 +22,3 @@ vim.keymap.set('n', '<A-l>', '<C-w>l')
 -- Yank to clipboard when mouse selection is released
 vim.keymap.set('v', '<LeftRelease>', '"+ygv', { desc = 'Copy mouse selection to clipboard' })
 
--- Tab and Shift-Tab to navigate mini autocomplete group
-vim.keymap.set('i', '<tab>', [[pumvisible() ? "\<C-n>" : "\<Tab>"]], { expr = true })
-vim.keymap.set('i', '<S-Tab>', [[pumvisible() ? "\<C-p>" : "\<S-Tab>"]], { expr = true })
-
