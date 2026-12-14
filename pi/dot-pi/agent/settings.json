@@ -4,9 +4,12 @@
   "markdown": {
     "mermaid": "streaming"
   },
-  "defaultProvider": "openrouter",
-  "defaultModel": "moonshotai/kimi-k2.7-code",
+  "defaultProvider": "mlx-qwen",
+  "defaultModel": "mlx-community/Qwen3.5-9B-MLX-4bit",
   "enabledModels": [
+    "mlx-qwen/mlx-community/Qwen3.5-4B-4bit",
+    "mlx-qwen/mlx-community/Qwen3.5-9B-MLX-4bit",
+    "mlx-qwen/mlx-community/gpt-oss-20b-MXFP4-Q8",
     "github-copilot/claude-haiku-4.5",
     "github-copilot/kimi-k3",
     "github-copilot/gpt-5.6-luna",
@@ -399,5 +402,11 @@
     "{\"source\":\"npm:pi-mcp-adapter@7.0.1\",\"scope\":\"user\"}": "7.0.1",
     "{\"source\":\"npm:pi-web-access@0.48.0\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:@onkernel/browser-loop@0.12.1\",\"scope\":\"user\"}": "0.12.1"
-  }
+  },
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 4096,
+    "keepRecentTokens": 8192
+  },
+  "enableInstallTelemetry": false
 }

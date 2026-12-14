@@ -15,18 +15,20 @@
       },
       "models": {
         "mlx-community/Qwen3.5-9B-MLX-4bit": {
-          "name": "Qwen 9B (MLX)"
+          "name": "(Local) Qwen 9B (MLX)"
         },
         "mlx-community/Qwen3.5-4B-4bit": {
-          "name": "Qwen 4B (MLX)",
+          "name": "(Local) Qwen 4B (MLX)",
           "limit": {
             "context": 32768,
             "output": 4096
-          },
-          "options": {
-            "chat_template_kwargs": {
-              "enable_thinking": false
-            }
+          }
+        },
+        "mlx-community/gpt-oss-20b-MXFP4-Q8": {
+          "name": "(Local) GPT-OSS 20B (MLX)",
+          "limit": {
+            "context": 32768,
+            "output": 4096
           }
         }
       }

@@ -7,13 +7,49 @@
             "models": [
                 {
                     "id": "mlx-community/Qwen3.5-4B-4bit",
-                    "name": "Qwen 3.5 4B (MLX)",
+                    "name": "(Local) Qwen 3.5 4B (MLX)",
+                    "reasoning": false,
+                    "input": [
+                        "text"
+                    ],
+                    "cost": {
+                        "input": 0,
+                        "output": 0,
+                        "cacheRead": 0,
+                        "cacheWrite": 0
+                    },
                     "contextWindow": 32768,
                     "maxTokens": 4096
                 },
                 {
                     "id": "mlx-community/Qwen3.5-9B-MLX-4bit",
-                    "name": "Qwen 3.5 9B (MLX)",
+                    "name": "(Local) Qwen 3.5 9B (MLX)",
+                    "reasoning": false,
+                    "input": [
+                        "text"
+                    ],
+                    "cost": {
+                        "input": 0,
+                        "output": 0,
+                        "cacheRead": 0,
+                        "cacheWrite": 0
+                    },
+                    "contextWindow": 32768,
+                    "maxTokens": 4096
+                },
+                {
+                    "id": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+                    "name": "(Local) GPT-OSS 20B (MLX)",
+                    "reasoning": true,
+                    "input": [
+                        "text"
+                    ],
+                    "cost": {
+                        "input": 0,
+                        "output": 0,
+                        "cacheRead": 0,
+                        "cacheWrite": 0
+                    },
                     "contextWindow": 32768,
                     "maxTokens": 4096
                 }
