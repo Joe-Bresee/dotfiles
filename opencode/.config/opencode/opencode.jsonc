@@ -3,7 +3,7 @@
   "model": "google/gemini-2.5-flash",
   "skills": {
     "paths": [
-      "{env:HOME}/.agents/skills"
+      "{env:HOME}/.config/opencode/skills"
     ]
   },
   "provider": {
