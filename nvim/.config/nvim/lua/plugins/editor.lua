@@ -23,6 +23,7 @@ return {
   {
     'nvim-neo-tree/neo-tree.nvim',
     branch = 'v3.x',
+    lazy = false,
     dependencies = {
       'nvim-lua/plenary.nvim',
       'nvim-tree/nvim-web-devicons', -- recommended for icons
@@ -39,6 +40,14 @@ return {
         },
       },
     },
+    init = function()
+      vim.api.nvim_create_autocmd('VimEnter', {
+        desc = 'Open Neo-tree on startup',
+        callback = function()
+          vim.cmd('Neotree show')
+        end,
+      })
+    end,
   },
 
   -- Enhanced quickfix/loclist
