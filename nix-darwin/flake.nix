@@ -169,6 +169,8 @@
             pkgs.neovim
             pkgs.tuios
             pkgs.lazygit
+            pkgs.gh
+            pkgs.delta
             pkgs.gh-dash
             pkgs.gh-enhance
             pkgs.diffnav
@@ -176,7 +178,6 @@
             pkgs.lazydocker
             pkgs.nixfmt
             pkgs.nil #nix lang server
-            pkgs.gh-dash
             pkgs.starship
             pkgs.fzf
             pkgs.ripgrep

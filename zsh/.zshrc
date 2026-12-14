@@ -17,6 +17,7 @@ bindkey '^[[B' down-line-or-search
 
 # Command-line text styling (Everforest Dark Soft)
 typeset -gA ZSH_HIGHLIGHT_STYLES
+# added for diffview/gh/gh-dash/enhance
 ZSH_HIGHLIGHT_STYLES[default]='fg=#859289,dim'
 ZSH_HIGHLIGHT_STYLES[command]='fg=#A7C080,bold'
 ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#E67E80,dim'
@@ -51,6 +52,7 @@ alias renix="sudo darwin-rebuild switch --flake ~/dotfiles/nix-darwin#Joes-MacBo
 alias zshrc="code ~/dotfiles/zsh/.zshrc"
 alias shsrc="source ~/.zshrc"
 alias nvimrc="nvim ~/dotfiles/nvim/.config/nvim"
+alias cp="pbcopy"
 
 eval "$(pay-respects zsh --alias fuck)"
 alias f='__pr_main suggest'

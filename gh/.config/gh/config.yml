@@ -1,0 +1,8 @@
+git_protocol: ssh
+editor: nvim
+prompt: enabled
+pager: delta --dark --line-numbers --syntax-theme="Everforest Dark"
+aliases:
+  co: pr checkout
+  dash: dash
+  enh: enhance

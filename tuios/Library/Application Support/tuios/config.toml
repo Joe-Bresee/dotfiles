@@ -130,6 +130,10 @@ daemon = true
 
 [appearance.sidebar]
 background = "off"
+enabled = false
 
 [keybindings.global]
 command_palette = ["super+p"]
+
+[appearance.sidebar.left]
+width = 25

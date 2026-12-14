@@ -1,111 +1,139 @@
+
 prSections:
-    - title: My Pull Requests
-      filters: is:open author:@me
-    - title: Needs My Review
-      filters: is:open review-requested:@me
-    - title: Involved
-      filters: is:open involves:@me -author:@me
+  - title: My Pull Requests
+    filters: is:open author:@me
+  - title: Needs My Review
+    filters: is:open review-requested:@me
+  - title: Involved
+    filters: is:open involves:@me -author:@me
+
 issuesSections:
-    - title: My Issues
-      filters: is:open author:@me
-    - title: Assigned
-      filters: is:open assignee:@me
-    - title: Involved
-      filters: is:open involves:@me -author:@me
+  - title: My Issues
+    filters: is:open author:@me
+  - title: Assigned
+    filters: is:open assignee:@me
+  - title: Involved
+    filters: is:open involves:@me -author:@me
+
 notificationsSections:
-    - title: All
-      filters: ""
-    - title: Created
-      filters: reason:author
-    - title: Participating
-      filters: reason:participating
-    - title: Mentioned
-      filters: reason:mention
-    - title: Review Requested
-      filters: reason:review-requested
-    - title: Assigned
-      filters: reason:assign
-    - title: Subscribed
-      filters: reason:subscribed
-    - title: Team Mentioned
-      filters: reason:team-mention
+  - title: All
+    filters: ""
+  - title: Created
+    filters: reason:author
+  - title: Participating
+    filters: reason:participating
+  - title: Mentioned
+    filters: reason:mention
+  - title: Review Requested
+    filters: reason:review-requested
+  - title: Assigned
+    filters: reason:assign
+  - title: Subscribed
+    filters: reason:subscribed
+  - title: Team Mentioned
+    filters: reason:team-mention
+
 repo:
-    branchesRefetchIntervalSeconds: 30
-    prsRefetchIntervalSeconds: 60
+  branchesRefetchIntervalSeconds: 30
+  prsRefetchIntervalSeconds: 60
+
 defaults:
-    preview:
-        open: true
-        width: 0.45
-        height: 0.6
-        position: auto
-    prsLimit: 20
-    prApproveComment: LGTM
-    issuesLimit: 20
-    notificationsLimit: 20
-    view: prs
-    layout:
-        prs:
-            updatedAt:
-                width: 5
-            createdAt:
-                width: 5
-            repo:
-                width: 20
-            author:
-                width: 15
-            authorIcon:
-                hidden: false
-            labels:
-                width: 22
-                hidden: true
-            assignees:
-                width: 20
-                hidden: true
-            base:
-                width: 15
-                hidden: true
-            lines:
-                width: 15
-        issues:
-            updatedAt:
-                width: 5
-            createdAt:
-                width: 5
-            repo:
-                width: 15
-            creator:
-                width: 10
-            creatorIcon:
-                hidden: false
-            assignees:
-                width: 20
-                hidden: true
-    refetchIntervalMinutes: 30
-keybindings: {}
-repoPaths: {}
+  preview:
+    open: true
+    width: 0.45
+    height: 0.6
+    position: auto
+  prsLimit: 20
+  prApproveComment: LGTM
+  issuesLimit: 20
+  notificationsLimit: 20
+  view: prs
+  layout:
+    prs:
+      updatedAt:
+        width: 5
+      createdAt:
+        width: 5
+      repo:
+        width: 20
+      author:
+        width: 15
+      authorIcon:
+        hidden: false
+      labels:
+        width: 22
+        hidden: true
+      assignees:
+        width: 20
+        hidden: true
+      base:
+        width: 15
+        hidden: true
+      lines:
+        width: 15
+    issues:
+      updatedAt:
+        width: 5
+      createdAt:
+        width: 5
+      repo:
+        width: 15
+      creator:
+        width: 10
+      creatorIcon:
+        hidden: false
+      assignees:
+        width: 20
+        hidden: true
+  refetchIntervalMinutes: 30
+
+keybindings:
+  universal:
+    - key: g
+      name: lazygit
+      command: cd {{.RepoPath}} && lazygit
+    - key: E
+      name: open in gh-enhance
+      command: gh-enhance -R {{.RepoName}}
+  prs:
+    - key: v
+      name: diffview in nvim
+      command: >
+        cd {{.RepoPath}} && gh pr checkout {{.PrNumber}} &&
+        if [ -n "$NVIM" ]; then
+          nvim --server "$NVIM" --remote-send "<C-\><C-n>:tabnew | tcd {{.RepoPath}} | DiffviewOpen origin/HEAD...HEAD --imply-local<CR>";
+        else
+          nvim -c ":DiffviewOpen origin/HEAD...HEAD --imply-local";
+        fi
+repoPaths:
+  Joe-Bresee/*: ~/Projects/*
+  Joe-Bresee/dotfiles: ~/dotfiles
+  Joe-Bresee/vault: ~/vault
+
 theme:
-    colors:
-        text:
-            primary: "#D3C6AA"
-            secondary: "#9DA9A0"
-            inverted: "#333C43"
-            faint: "#859289"
-            warning: "#DBBC7F"
-            success: "#A7C080"
-            error: "#E67E80"
-        background:
-            selected: "#3A464C"
-        border:
-            primary: "#A7C080"
-            secondary: "#4D5960"
-            faint: "#3A464C"
-    ui:
-        sectionsShowCount: true
-        table:
-            showSeparator: true
-            compact: false
+  colors:
+    text:
+      primary: "#d3c6aa"
+      secondary: "#a7c080"
+      inverted: "#272e33"
+      faint: "#859289"
+      warning: "#e67e80"
+      success: "#a7c080"
+    background:
+      selected: "#374145"
+    border:
+      primary: "#a7c080"
+      secondary: "#7fbbb3"
+      faint: "#414b50"
+  ui:
+    sectionsShowCount: true
+    table:
+      showSeparator: true
+      compact: false
+
 pager:
-    diff: ""
+  diff: ""
+
 confirmQuit: false
 showAuthorIcons: true
 smartFilteringAtLaunch: true

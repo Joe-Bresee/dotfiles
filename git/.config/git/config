@@ -1,0 +1,11 @@
+[user]
+  name = Joe Bresee
+  email = jkbresee@icloud.com
+[pull]
+  rebase = true
+[fetch]
+  prune = true
+[merge]
+  conflictstyle = zdiff3
+[diff]
+  colorMoved = default

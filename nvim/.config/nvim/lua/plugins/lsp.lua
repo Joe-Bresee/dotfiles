@@ -39,12 +39,8 @@ return {
     'neovim/nvim-lspconfig',
     dependencies = {
       'williamboman/mason-lspconfig.nvim',
-      'hrsh7th/cmp-nvim-lsp',
     },
     config = function()
-      vim.lsp.config('*', {
-        capabilities = require('cmp_nvim_lsp').default_capabilities(),
-      })
       vim.lsp.enable(mason_servers)
       vim.lsp.enable('nil_ls') -- install `nil` via Nix (pkgs.nil) rather than Mason/cargo
       vim.keymap.set('n', 'K', vim.lsp.buf.hover, { desc = 'LSP hover' })

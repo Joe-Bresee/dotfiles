@@ -88,5 +88,20 @@ return {
       },
     },
   },
+
+  -- Surround text objects
+  {
+    'kylechui/nvim-surround',
+    version = '^4.0.0',
+    event = 'VeryLazy',
+    opts = {},
+  },
+
+  -- Auto-closing pairs
+  {
+    'windwp/nvim-autopairs',
+    event = 'InsertEnter',
+    opts = {},
+  },
 }
 

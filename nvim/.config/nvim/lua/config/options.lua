@@ -15,6 +15,8 @@ vim.o.cursorline = true
 vim.o.scrolloff = 10
 vim.o.list = true
 vim.o.confirm = true
+vim.o.shell = "/bin/zsh"
+vim.o.shellcmdflag = "-c"
 
 -- Built-in packages
 vim.cmd('packadd! nohlsearch')

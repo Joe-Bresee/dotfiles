@@ -11,7 +11,6 @@ apps=(
   "neomutt|Terminal email client"
   "taskwarrior-tui|Taskwarrior task manager"
   "lazygit|Git TUI"
-  "gh-dash|GitHub PRs & issues dashboard"
   "k9s|Kubernetes cluster manager"
   "lazydocker|Docker containers & compose TUI"
   "harlequin|SQL IDE in the terminal"
@@ -26,6 +25,10 @@ apps=(
   "calinator|Calendar TUI"
   "pi|Minimal Agent Harness"
   "freebuff|Free agentic router with adds"
+  "gh|Github CLI"
+  "gh-dash| Github TUI Dashboard"
+  "enhance| Github Actions TUI Dashboard"
+  "diffnav| file diff view navigator"
 )
 
 selection=$(printf '%s\n' "${apps[@]}" | \
