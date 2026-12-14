@@ -167,10 +167,11 @@
             # Shell and terminal workflow
             pkgs.aerospace
             pkgs.neovim
-            # Keep zellij off while testing tuiOS.
-            # pkgs.zellij
             pkgs.tuios
             pkgs.lazygit
+            pkgs.gh-dash
+            pkgs.gh-enhance
+            pkgs.diffnav
             pkgs.harlequin
             pkgs.lazydocker
             pkgs.nixfmt
