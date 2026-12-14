@@ -174,6 +174,7 @@
             pkgs.harlequin
             pkgs.lazydocker
             pkgs.nixfmt
+            pkgs.nil #nix lang server
             pkgs.gh-dash
             pkgs.starship
             pkgs.fzf

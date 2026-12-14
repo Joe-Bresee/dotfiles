@@ -13,5 +13,9 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 -- Load plugin specs from lua/plugins/
-require('lazy').setup('plugins')
+require('lazy').setup('plugins', {
+  change_detection = {
+    notify = false,
+  },
+})
 

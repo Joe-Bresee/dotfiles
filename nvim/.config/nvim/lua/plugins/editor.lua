@@ -3,20 +3,32 @@ return {
   {
     'nvim-telescope/telescope.nvim',
     version = '*',
-    dependencies = { 'nvim-lua/plenary.nvim' },
+    dependencies = {
+      'nvim-lua/plenary.nvim',
+      'nvim-telescope/telescope-ui-select.nvim',
+    },
     keys = {
       { '<C-p>', '<cmd>Telescope find_files<CR>', desc = 'Find files' },
       { '<leader>ff', '<cmd>Telescope find_files<CR>', desc = 'Find files' },
       { '<leader>fg', '<cmd>Telescope live_grep<CR>', desc = 'Search text' },
       { '<leader>fb', '<cmd>Telescope buffers<CR>', desc = 'Find open buffers' },
     },
-    opts = {
-      pickers = {
-        find_files = {
-          hidden = true,
+    config = function()
+      local telescope = require('telescope')
+      telescope.setup({
+        pickers = {
+          find_files = {
+            hidden = true,
+          },
         },
-      },
-    },
+        extensions = {
+          ['ui-select'] = {
+            require('telescope.themes').get_dropdown({}),
+          },
+        },
+      })
+      telescope.load_extension('ui-select')
+    end,
   },
 
   -- File explorer
