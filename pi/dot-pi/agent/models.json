@@ -41,6 +41,9 @@
                     "id": "mlx-community/gpt-oss-20b-MXFP4-Q8",
                     "name": "(Local) GPT-OSS 20B (MLX)",
                     "reasoning": true,
+                    "compat": {
+                        "supportsDeveloperRole": false
+                    },
                     "input": [
                         "text"
                     ],
