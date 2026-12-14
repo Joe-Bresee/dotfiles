@@ -1,0 +1,161 @@
+{
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false,
+    "nix": false,
+    "yaml": true
+  },
+  "workbench.colorTheme": "Everforest Dark (Soft)",
+  "catppuccin.accentColor": "mauve",
+  "catppuccin.italicComments": true,
+  "catppuccin.boldKeywords": false,
+  "catppuccin.bracketMode": "rainbow",
+  "catppuccin.workbenchMode": "default",
+  "catppuccin.extraBordersEnabled": true,
+  "catppuccin.colorOverrides": {
+    "mocha": {
+      "base": "#1e1e2e",
+      "mauve": "#cba6f7"
+    }
+  },
+  "catppuccin.customUIColors": {
+    "mocha": {
+      "statusBar.background": "#11111b"
+    }
+  },
+  "terminal.integrated.fontFamily": "SF Mono",
+  "terminal.integrated.minimumContrastRatio": 1,
+  "editor.fontFamily": "SF Mono",
+  "editor.fontLigatures": true,
+  "editor.fontSize": 13,
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.renderWhitespace": "trailing",
+  "editor.semanticHighlighting.enabled": true,
+  "editor.tokenColorCustomizations": {
+    "[Catppuccin Mocha]": {
+      "comments": "#6c7086",
+      "textMateRules": [
+        {
+          "scope": [
+            "comment",
+            "comment.line",
+            "comment.block",
+            "comment.documentation",
+            "punctuation.definition.comment"
+          ],
+          "settings": {
+            "foreground": "#6c7086",
+            "fontStyle": "italic"
+          }
+        },
+        {
+          "scope": [
+            "keyword",
+            "storage",
+            "storage.type",
+            "storage.modifier"
+          ],
+          "settings": {
+            "foreground": "#cba6f7"
+          }
+        },
+        {
+          "scope": [
+            "string",
+            "string.quoted"
+          ],
+          "settings": {
+            "foreground": "#f9e2af"
+          }
+        },
+        {
+          "scope": [
+            "constant.numeric",
+            "constant.language"
+          ],
+          "settings": {
+            "foreground": "#fab387"
+          }
+        },
+        {
+          "scope": [
+            "entity.name.function",
+            "support.function"
+          ],
+          "settings": {
+            "foreground": "#89b4fa"
+          }
+        },
+        {
+          "scope": [
+            "entity.name.type",
+            "support.type",
+            "entity.name.class"
+          ],
+          "settings": {
+            "foreground": "#94e2d5"
+          }
+        }
+      ]
+    }
+  },
+  "editor.semanticTokenColorCustomizations": {
+    "[Catppuccin Mocha]": {
+      "enabled": true,
+      "rules": {
+        "comment": "#6c7086",
+        "comment.documentation": "#6c7086",
+        "keyword": "#cba6f7",
+        "string": "#f9e2af",
+        "number": "#fab387",
+        "function": "#89b4fa",
+        "type": "#94e2d5",
+        "variable": "#cdd6f4"
+      }
+    }
+  },
+  "editorError.foreground": "#E67E80",
+  "editorWarning.foreground": "#DBBC7F",
+  "editorInfo.foreground": "#7FBBB3",
+  "editorHint.foreground": "#83C092",
+  "terminal.integrated.gpuAcceleration": "on",
+  "terminal.integrated.enableImages": true,
+  "editor.formatOnSave": true,
+  "workbench.browser.searchEngine": "google",
+  "chat.viewSessions.orientation": "stacked",
+  "explorer.confirmDragAndDrop": false,
+  "extensions.autoCheckUpdates": false,
+  "update.showReleaseNotes": false,
+  "explorer.confirmDelete": false,
+  "chat.tools.urls.autoApprove": {
+    "https://code.visualstudio.com": true,
+    "https://github.com/microsoft/vscode/wiki/*": true,
+    "https://docs.google.com": true
+  },
+  "workbench.browser.showInTitleBar": true,
+  "update.mode": "none",
+  "security.workspace.trust.untrustedFiles": "open",
+  "chat.tools.terminal.autoApprove": {
+    "command": true,
+    "printf": true,
+    "true": true
+  },
+  "redhat.telemetry.enabled": false,
+  "yaml.schemas": {
+    "file:///Users/jkbresee/.vscode/extensions/continue.continue-2.0.0-darwin-arm64/config-yaml-schema.json": [
+      ".continue/**/*.yaml"
+    ]
+  },
+  "json.schemaDownload.trustedDomains": {
+    "https://raw.githubusercontent.com/catppuccin/vscode/": true
+  },
+  "vs-kubernetes": {
+    "vscode-kubernetes.minikube-path-mac": "/Users/jkbresee/.vs-kubernetes/tools/minikube/darwin-arm64/minikube"
+  },
+  "makefile.configureOnOpen": true
+}

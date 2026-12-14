@@ -143,6 +143,9 @@
             pkgs.oxipng
             pkgs.yt-dlp
 
+            #nvim tools
+            pkgs.tree-sitter
+
             # AI tools
             pkgs.opencode
             pkgs.pi-coding-agent

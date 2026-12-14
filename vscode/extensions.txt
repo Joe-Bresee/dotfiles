@@ -1,7 +1,7 @@
 bbenoist.nix
 catppuccin.catppuccin-vsc
-frost-ra9.everforest-remastered
 continue.continue
+frost-ra9.everforest-remastered
 github.github-vscode-theme
 github.vscode-github-actions
 golang.go
