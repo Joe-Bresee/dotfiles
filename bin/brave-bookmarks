@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+bookmarks_file="${BRAVE_BOOKMARKS:-$HOME/Library/Application Support/BraveSoftware/Brave-Browser/Default/Bookmarks}"
+if [ ! -f "$bookmarks_file" ]; then
+  echo "Bookmarks not found: $bookmarks_file" >&2
+  exit 1
+fi
+
+selected=$(python3 - "$bookmarks_file" <<'PY' | fzf --delimiter=$'\t' --with-nth=1,2 --prompt="brave bookmarks > " --header="Enter: open in Brave | Esc: quit" --height=80% --layout=reverse --border=rounded
+import json, sys
+
+def walk(node, path=None):
+    path = path or []
+    if isinstance(node, dict):
+        t = node.get('type')
+        name = node.get('name','')
+        if t == 'url':
+            url = node.get('url','')
+            folder = '/'.join(path)
+            print(f"{name}\t{folder}\t{url}")
+        elif t == 'folder':
+            for child in node.get('children', []):
+                walk(child, path + [name])
+        else:
+            # roots
+            for k,v in node.items():
+                if isinstance(v, dict):
+                    walk(v, path)
+
+data = json.load(open(sys.argv[1]))
+walk(data.get('roots', {}))
+PY
+)
+
+[ -z "$selected" ] && exit 0
+url=$(printf '%s\n' "$selected" | awk -F'\t' '{print $NF}')
+[ -z "$url" ] && exit 0
+open -a "Brave Browser" "$url"

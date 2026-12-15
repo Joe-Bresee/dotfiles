@@ -1,0 +1,306 @@
+# Otter Launcher config (Everforest Dark Soft)
+# https://github.com/kuokuo123/otter-launcher
+
+[general]
+height = 20
+default_module = ""
+empty_module = ""
+exec_cmd = "zsh -c"
+vi_mode = true
+cheatsheet_entry = "?"
+cheatsheet_viewer = "less -R; clear"
+external_editor = "nvim"
+
+[interface]
+padding = [0, 1, 0, 1]
+header = """
+$(
+user_host="$USER@$(hostname -s 2>/dev/null || echo $HOSTNAME)"
+dir="$(basename "$PWD")"
+branch="$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null || true)"
+
+# Everforest Dark Soft powerline (matches starship)
+# green #A7C080, teal #83C092, blue #7FBBB3, base #333C43, surface0 #3A464C
+# text on green/teal/blue: #333C43
+esc=$(printf '\u001B')
+g="${esc}[38;2;167;192;128m";   gb="${esc}[48;2;167;192;128m"
+t="${esc}[38;2;131;192;146m";   tb="${esc}[48;2;131;192;146m"
+b="${esc}[38;2;127;187;179m";   bb="${esc}[48;2;127;187;179m"
+s0="${esc}[38;2;58;70;76m";     s0b="${esc}[48;2;58;70;76m"
+fgd="${esc}[38;2;51;60;67m"      # dark fg on colored segments
+fgt="${esc}[38;2;211;198;170m"   # normal text
+rst="${esc}[0m"
+
+out="${g}${rst}${gb}${fgd}  ${user_host} ${rst}${g}${tb}${rst}${tb}${fgd}  ${dir} ${rst}"
+if [ -n "$branch" ]; then
+  out="${out}${t}${bb}${rst}${bb}${fgd}  ${branch} ${rst}${b}${s0b}${rst}${s0b}${fgt}  ${rst}${s0}${rst}"
+else
+  out="${out}${t}${s0b}${rst}${s0b}${fgt}  ${rst}${s0}${rst}"
+fi
+printf '%s' "$out")"""
+header_color = "#A7C080"
+prompt_sign = " ❯ "
+prompt_sign_color = "#A7C080"
+placeholder = "type to fuzzy-find..."
+placeholder_color = "#7A8478"
+suggestion_mode = "list"
+suggestion_position = "bottom"
+prefix_color = "#7FBBB3"
+prefix_padding = 4
+description_color = "#9DA9A0"
+selection_prefix = " ▌ "
+selection_prefix_color = "#A7C080"
+inverse_selection = true
+list_prefix = "   "
+list_prefix_color = "#7A8478"
+indicator_args = " 󰏪"
+indicator_bare = ""
+indicator_color = "#E69875"
+scrollbar = true
+separator = true
+separator_label = "  tuis "
+separator_color = "#4D5960"
+
+[image]
+# Banner image (sea otter)
+format = "kitty"
+path = "$HOME/dotfiles/otter-launcher/.config/otter-launcher/images/banner.jpg"
+width = 10
+position = "top"
+padding = [0, 1, 0, 1]
+
+# ── TUIs (configured from bin/tuis) ──────────────────────────────────────────
+
+[[modules]]
+description = "System monitor (CPU, memory, network, processes)"
+prefix = "btop"
+cmd = "$HOME/dotfiles/bin/tui-open btop"
+
+[[modules]]
+description = "Interactive process viewer (htop-vim)"
+prefix = "htop"
+cmd = "$HOME/dotfiles/bin/tui-open htop"
+
+[[modules]]
+description = "Obsidian / Markdown vault TUI"
+prefix = "basalt"
+cmd = "$HOME/dotfiles/bin/tui-open basalt"
+
+[[modules]]
+description = "Terminal file manager"
+prefix = "yazi"
+cmd = "$HOME/dotfiles/bin/tui-open yazi"
+
+[[modules]]
+description = "Neovim text editor"
+prefix = "nvim"
+cmd = "$HOME/dotfiles/bin/tui-open nvim"
+
+[[modules]]
+description = "Terminal email client"
+prefix = "neomutt"
+cmd = "$HOME/dotfiles/bin/tui-open neomutt"
+
+[[modules]]
+description = "Taskwarrior task manager"
+prefix = "taskwarrior-tui"
+cmd = "$HOME/dotfiles/bin/tui-open taskwarrior-tui"
+
+[[modules]]
+description = "Git TUI"
+prefix = "lazygit"
+cmd = "$HOME/dotfiles/bin/tui-open lazygit"
+
+[[modules]]
+description = "Kubernetes cluster manager"
+prefix = "k9s"
+cmd = "$HOME/dotfiles/bin/tui-open k9s"
+
+[[modules]]
+description = "Docker containers & compose TUI"
+prefix = "lazydocker"
+cmd = "$HOME/dotfiles/bin/tui-open lazydocker"
+
+[[modules]]
+description = "SQL IDE in the terminal"
+prefix = "harlequin"
+cmd = "$HOME/dotfiles/bin/tui-open harlequin"
+
+[[modules]]
+description = "Discord terminal client"
+prefix = "discordo"
+cmd = "$HOME/dotfiles/bin/tui-open discordo"
+
+[[modules]]
+description = "Terminal music player"
+prefix = "kew"
+cmd = "$HOME/dotfiles/bin/tui-open kew"
+
+[[modules]]
+description = "Terminal music player (musictui)"
+prefix = "music"
+cmd = "$HOME/dotfiles/bin/tui-open music"
+
+[[modules]]
+description = "Text-based web browser (w3m)"
+prefix = "w3m"
+cmd = "$HOME/dotfiles/bin/tui-open w3m"
+
+[[modules]]
+description = "AI coding agent TUI"
+prefix = "opencode"
+cmd = "$HOME/dotfiles/bin/tui-open opencode"
+
+[[modules]]
+description = "Terminal moon-buggy game"
+prefix = "moon-buggy"
+cmd = "$HOME/dotfiles/bin/tui-open moon-buggy"
+
+[[modules]]
+description = "Interactive fuzzy finder"
+prefix = "fzf"
+cmd = "$HOME/dotfiles/bin/tui-open fzf"
+
+[[modules]]
+description = "Text-based web browser (lynx)"
+prefix = "lynx"
+cmd = "$HOME/dotfiles/bin/tui-open lynx"
+
+[[modules]]
+description = "Calendar TUI"
+prefix = "calinator"
+cmd = "$HOME/dotfiles/bin/tui-open calinator"
+
+[[modules]]
+description = "Minimal agent harness"
+prefix = "pi"
+cmd = "$HOME/dotfiles/bin/tui-open pi"
+
+[[modules]]
+description = "Free agentic router with adds"
+prefix = "freebuff"
+cmd = "$HOME/dotfiles/bin/tui-open freebuff"
+
+[[modules]]
+description = "GitHub CLI"
+prefix = "gh"
+cmd = "$HOME/dotfiles/bin/tui-open gh"
+
+[[modules]]
+description = "GitHub TUI dashboard"
+prefix = "gh-dash"
+cmd = "$HOME/dotfiles/bin/tui-open gh-dash"
+
+[[modules]]
+description = "GitHub Actions TUI dashboard"
+prefix = "gh-enhance"
+cmd = "$HOME/dotfiles/bin/tui-open gh-enhance"
+
+[[modules]]
+description = "File diff view navigator"
+prefix = "diffnav"
+cmd = "$HOME/dotfiles/bin/tui-open diffnav"
+
+[[modules]]
+description = "JSON viewer with jq"
+prefix = "jqp"
+cmd = "$HOME/dotfiles/bin/tui-open jqp"
+
+# ── Browser / web ────────────────────────────────────────────────────────────
+
+[[modules]]
+description = "Brave search"
+prefix = "bs"
+cmd = "open -a 'Brave Browser' 'https://search.brave.com/search?q={}'"
+with_argument = true
+url_encode = true
+unbind_proc = true
+
+[[modules]]
+description = "Brave new window"
+prefix = "bw"
+cmd = "open -na 'Brave Browser' --args --new-window"
+unbind_proc = true
+
+[[modules]]
+description = "Brave bookmark search (open selected)"
+prefix = "bm"
+cmd = "$HOME/dotfiles/bin/brave-bookmarks"
+with_argument = false
+
+# ── System / nix ─────────────────────────────────────────────────────────────
+
+[[modules]]
+description = "Open new tuios session in Ghostty"
+prefix = "tuios"
+cmd = """
+session="tuios-$$-$(date +%s)"
+tuios new "$session" --cwd "$PWD" --detach >/dev/null
+open -na Ghostty --args -e tuios attach "$session"
+"""
+unbind_proc = true
+
+[[modules]]
+description = "Nix pkg search (Enter: copy, Ctrl-A: add to flake)"
+prefix = "np"
+cmd = "$HOME/dotfiles/bin/nix-pkg-search '{}'"
+with_argument = true
+
+[[modules]]
+description = "Nix pkg web search (search.nixos.org)"
+prefix = "nps"
+cmd = "open 'https://search.nixos.org/packages?channel=unstable&query={}'"
+with_argument = true
+url_encode = true
+unbind_proc = true
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+
+[[modules]]
+description = "Color picker (macOS)"
+prefix = "cp"
+cmd = """
+selected=$(printf 'hex\nrgb' | fzf --padding 1,2 --info-command 'echo -e " color picker"' --cycle --gutter " " --pointer " ▌" --color "bg+:-1,pointer:1,info:8,separator:8,scrollbar:0" --prompt '  ')
+[ -z "$selected" ] && exit 0
+
+rgb=$(osascript -e 'try
+  set c to choose color default color {0, 0, 0}
+  return (item 1 of c as text) & "," & (item 2 of c as text) & "," & (item 3 of c as text)
+on error
+  return ""
+end try')
+[ -z "$rgb" ] && exit 0
+
+r16=$(echo "$rgb" | cut -d, -f1)
+g16=$(echo "$rgb" | cut -d, -f2)
+b16=$(echo "$rgb" | cut -d, -f3)
+r=$((r16/257))
+g=$((g16/257))
+b=$((b16/257))
+
+case "$selected" in
+  hex)
+    color=$(printf '#%02X%02X%02X' "$r" "$g" "$b")
+    ;;
+  rgb)
+    color=$(printf 'rgb(%d, %d, %d)' "$r" "$g" "$b")
+    ;;
+esac
+
+[ -z "$color" ] && exit 0
+printf '%s' "$color" | pbcopy
+osascript -e "display notification \"$color copied to clipboard\" with title \"Color Picked\""
+echo "$color"
+"""
+
+[[modules]]
+description = "Run a shell command"
+prefix = "sh"
+cmd = "$SHELL -ic '{}'"
+with_argument = true
+
+[[modules]]
+description = "Open a file with yazi"
+prefix = "fo"
+cmd = "$HOME/dotfiles/bin/tui-open yazi '{}'"
+with_argument = true

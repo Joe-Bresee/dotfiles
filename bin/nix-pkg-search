@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+query="${*:-}"
+if [ -z "$query" ]; then
+  printf "usage: nix-pkg-search <query>\n" >&2
+  exit 1
+fi
+
+flake_path="${NIX_FLAKE_PATH:-$HOME/dotfiles/nix-darwin/flake.nix}"
+
+# Search nixpkgs and format as: attr<TAB>version<TAB>description
+results=$(nix search nixpkgs --json "$query" 2>/dev/null | python3 -c '
+import json,sys
+data=json.load(sys.stdin)
+for attr, meta in sorted(data.items()):
+    # attr like legacyPackages.aarch64-darwin.foo
+    parts = attr.split(".", 2)
+    name = parts[2] if len(parts) > 2 else attr
+    version = meta.get("version","")
+    desc = (meta.get("description","") or "").replace("\t"," ")
+    print(f"{name}\t{version}\t{desc}")
+')
+
+if [ -z "$results" ]; then
+  echo "No packages found for: $query" >&2
+  exit 1
+fi
+
+selected=$(printf '%s\n' "$results" | \
+  fzf --delimiter='\t' \
+      --with-nth=1,2,3 \
+      --preview='printf "pkg: %s\nversion: %s\n\n%s\n" {1} {2} {3}' \
+      --preview-window='down:4:wrap' \
+      --prompt="nix pkgs > " \
+      --header="Enter: copy attr | Ctrl-A: add to flake | Esc: quit" \
+      --height=80% \
+      --layout=reverse \
+      --border=rounded \
+      --expect=ctrl-a)
+
+[ -z "$selected" ] && exit 0
+
+key=$(printf '%s\n' "$selected" | sed -n '1p')
+line=$(printf '%s\n' "$selected" | sed -n '2p')
+pkg=$(printf '%s\n' "$line" | cut -f1)
+
+[ -z "$pkg" ] && exit 0
+
+if [ "$key" = "ctrl-a" ]; then
+  if [ ! -f "$flake_path" ]; then
+    echo "Flake not found: $flake_path" >&2
+    exit 1
+  fi
+  # Insert pkgs.<name> before the closing of environment.systemPackages list.
+  # Look for the "++ craftApps;" / "];" that ends the systemPackages block.
+  python3 - "$flake_path" "$pkg" <<'PY'
+import sys, re
+path, pkg = sys.argv[1], sys.argv[2]
+text = open(path).read()
+entry = f"            pkgs.{pkg}\n"
+# avoid duplicates
+if re.search(rf'^\s*pkgs\.{re.escape(pkg)}\s*$', text, re.MULTILINE):
+    print(f"already present: pkgs.{pkg}")
+    sys.exit(0)
+# insert before the line containing '++ craftApps;' (end of systemPackages)
+m = re.search(r'^(\s*\]\s*\+\+\s*craftApps\s*;)', text, re.MULTILINE)
+if not m:
+    # fallback: insert before first lone '];' after systemPackages
+    m = re.search(r'^(\s*\];)', text, re.MULTILINE)
+if not m:
+    print("could not find insertion point in flake", file=sys.stderr)
+    sys.exit(1)
+new = text[:m.start()] + entry + text[m.start():]
+open(path,'w').write(new)
+print(f"added: pkgs.{pkg} -> {path}")
+PY
+  printf "\nPress Enter to close..."
+  read -r _
+else
+  printf '%s' "pkgs.$pkg" | pbcopy
+  echo "copied: pkgs.$pkg"
+  sleep 0.5
+fi

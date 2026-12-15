@@ -37,7 +37,8 @@ ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=#83C092'
 
 
 # aliases
-alias apps="tuis"
+alias menu="otter-launcher"
+alias apps="menu"
 alias spc="spacelist"
 quitapp() {
     if [[ -z "$1" ]]; then
@@ -112,7 +113,7 @@ add-zsh-hook precmd transient-prompt-precmd
 
 
 # TUIs that are safe to run under the read-only sandbox (no network, no writes needed).
-# Keep in sync with is_sandbox_safe() in ~/dotfiles/bin/tuis.
+# Keep in sync with sandbox-safe apps in the otter-launcher menu config.
 _tui_sandbox_safe() {
   case "$1" in
     btop|htop|moon-buggy|fzf|jqp|diffnav|calinator) return 0 ;;
@@ -146,16 +147,16 @@ stui() {
 multitui() {
   local profile="$HOME/.config/sandbox/tui-readonly.sb"
   local dir="$PWD"
-  local cmd=("${@:-tuis}")
+  local cmd=("${@:-menu}")
   local name="${cmd[1]:t}"
   local session="multitui-$$-$(date +%s)"
 
   tuios new "$session" --cwd "$dir" --detach >/dev/null || return 1
 
-  # Run the tuis picker unsandboxed so it can manage tuios/Ghostty; it will
+  # Run the picker unsandboxed so it can manage tuios/Ghostty; it will
   # sandbox only sandbox-safe selections itself. Direct app commands are
   # sandboxed only when they are known-safe under tui-readonly.sb.
-  if [[ "${cmd[1]}" == "tuis" ]]; then
+  if [[ "${cmd[1]}" == "menu" || "${cmd[1]}" == "otter-launcher" ]]; then
     tuios new-window -s "$session" "$name" --cwd "$dir" -- \
       env STUI_SANDBOX=1 SANDBOX_PROFILE="$profile" "${cmd[@]}" >/dev/null || return 1
   elif _tui_sandbox_safe "${cmd[1]}" && [[ -f "$profile" ]]; then
@@ -197,6 +198,6 @@ export LYNX_CFG="$HOME/.config/lynx/lynx.cfg"
 export LYNX_LSS="$HOME/.config/lynx/lynx.lss"
 export WWW_HOME="https://lite.duckduckgo.com/lite"
 
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/dotfiles/bin:$PATH"
 
 eval "$(atuin init zsh)"

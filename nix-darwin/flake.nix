@@ -44,6 +44,31 @@
             doCheck = false;
           };
 
+          # Build otter-launcher (TUI launcher with vi/emacs keybinds).
+          otter-launcher = pkgs.rustPlatform.buildRustPackage {
+            pname = "otter-launcher";
+            version = "0.8.2";
+
+            src = pkgs.fetchFromGitHub {
+              owner = "kuokuo123";
+              repo = "otter-launcher";
+              rev = "c4854a4eb299a466d5a86848845213516ca6c98c";
+              hash = "sha256-pQWRckUZF5ICm0+sziNkIyqUnZER1F2QF52mCO/O2TU=";
+            };
+
+            cargoHash = "sha256-k9QM5ZKvyPxfwF6oct3LaxjEDipeN2WLParlU2pAJkg=";
+
+            # Upstream pins arboard to wayland-data-control only; on macOS use default features.
+            postPatch = pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
+              substituteInPlace Cargo.toml \
+                --replace-fail \
+                'arboard = { version = "3.7.0", default-features = false, features = ["wayland-data-control"] }' \
+                'arboard = { version = "3.7.0" }'
+            '';
+
+            doCheck = false;
+          };
+
           # Build Craft applications from their release DMGs.
           mkCraft =
             {
@@ -168,6 +193,7 @@
             pkgs.aerospace
             pkgs.neovim
             pkgs.tuios
+            otter-launcher
             pkgs.jqp
             pkgs.lazygit
             pkgs.gh
@@ -200,7 +226,6 @@
             pkgs.w3m
             pkgs.chafa
             pkgs.moon-buggy
-            pkgs.haskellPackages.tui-launcher
 
             # Network and storage diagnostics
             pkgs.nmap

@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Launch a TUI app with the same tuios/sandbox behavior as the old tuis selector.
+# Usage: tui-open <command> [args...]
+
+if [ $# -eq 0 ]; then
+  echo "Usage: tui-open <command> [args...]" >&2
+  exit 1
+fi
+
+cmd="$1"
+shift || true
+
+sandbox_profile="${SANDBOX_PROFILE:-$HOME/.config/sandbox/tui-readonly.sb}"
+want_sandbox=0
+if [ "${STUI_SANDBOX:-0}" = "1" ] && [ -f "$sandbox_profile" ]; then
+  case "$cmd" in
+    btop|htop|moon-buggy|fzf|jqp|diffnav|calinator) want_sandbox=1 ;;
+  esac
+fi
+
+run_cmd() {
+  if [ "$want_sandbox" = "1" ]; then
+    exec sandbox-exec -f "$sandbox_profile" -D TARGET_DIR="$PWD" "$cmd" "$@"
+  else
+    exec "$cmd" "$@"
+  fi
+}
+
+if [ -n "${TUIOS_PANE_ID:-}" ] && command -v tuios >/dev/null 2>&1; then
+  # Inside tuios: open the selection as a new tuios window.
+  if [ "$want_sandbox" = "1" ]; then
+    exec tuios new-window "$cmd" --cwd "$PWD" -- \
+      sandbox-exec -f "$sandbox_profile" -D TARGET_DIR="$PWD" "$cmd" "$@"
+  else
+    exec tuios new-window "$cmd" --cwd "$PWD" -- "$cmd" "$@"
+  fi
+fi
+
+if command -v tuios >/dev/null 2>&1; then
+  # Outside tuios: spawn a Ghostty window attached to a fresh tuios session.
+  session="tuis-$$-$(date +%s)"
+  tuios new "$session" --cwd "$PWD" --detach >/dev/null || run_cmd "$@"
+  if [ "$want_sandbox" = "1" ]; then
+    tuios new-window -s "$session" "$cmd" --cwd "$PWD" -- \
+      sandbox-exec -f "$sandbox_profile" -D TARGET_DIR="$PWD" "$cmd" "$@" >/dev/null || run_cmd "$@"
+  else
+    tuios new-window -s "$session" "$cmd" --cwd "$PWD" -- "$cmd" "$@" >/dev/null || run_cmd "$@"
+  fi
+  tuios close-window -s "$session" 0 >/dev/null 2>&1 || true
+  open -na Ghostty --args -e tuios attach "$session"
+  exit 0
+fi
+
+run_cmd "$@"
