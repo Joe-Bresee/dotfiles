@@ -393,7 +393,8 @@
     "npm:pi-web-access@0.48.0",
     "npm:openwiki@0.9.0",
     "npm:pi-claude-bridge@0.13.3",
-    "npm:@onkernel/browser-loop@0.12.1"
+    "npm:@onkernel/browser-loop@0.12.1",
+    "npm:pi-plan-limits@0.5.0"
   ],
   "extensions": [
     "-builtin:mcp"

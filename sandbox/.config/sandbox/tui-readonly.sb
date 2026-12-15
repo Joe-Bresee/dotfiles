@@ -1,0 +1,29 @@
+(version 1)
+(deny default)
+
+(allow process*)
+(allow sysctl-read)
+(allow mach-lookup)
+(allow file-ioctl)
+(allow file-read*
+  (subpath "/usr")
+  (subpath "/bin")
+  (subpath "/sbin")
+  (subpath "/System")
+  (subpath "/Library")
+  (subpath "/opt/homebrew")
+  (subpath "/nix")
+  (subpath "/run/current-system")
+  (subpath "/Users/jkbresee/.local/bin")
+  (subpath "/Users/jkbresee/dotfiles/bin")
+  (subpath "/private/var")
+  (subpath "/dev")
+  (literal "/"))
+
+(allow file-read* (subpath (param "TARGET_DIR")))
+
+(allow file-read* file-write*
+  (subpath "/private/tmp")
+  (subpath "/private/var/folders"))
+
+(deny network*)

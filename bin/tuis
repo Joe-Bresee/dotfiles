@@ -29,7 +29,17 @@ apps=(
   "gh-dash| Github TUI Dashboard"
   "enhance| Github Actions TUI Dashboard"
   "diffnav| file diff view navigator"
+  "jqp| JSON viewer with jq"
 )
+
+# Apps that work under tui-readonly.sb (no network, no project writes needed).
+# Keep this list conservative; add apps only after confirming they run under the profile.
+is_sandbox_safe() {
+  case "$1" in
+    btop|htop|moon-buggy|fzf|jqp|diffnav|calinator) return 0 ;;
+    *) return 1 ;;
+  esac
+}
 
 selection=$(printf '%s\n' "${apps[@]}" | \
   awk -F'|' '{printf "%-18s %s\n", $1, $2}' | \
@@ -47,9 +57,45 @@ selection=$(printf '%s\n' "${apps[@]}" | \
 [ -z "${selection:-}" ] && exit 0
 cmd=$(awk '{print $1}' <<< "$selection")
 
-if [ -n "${TUIOS_PANE_ID:-}" ] && command -v tuios >/dev/null 2>&1; then
-  exec tuios new-window "$cmd" -- "$cmd"
-else
-  exec "$cmd"
+sandbox_profile="${SANDBOX_PROFILE:-$HOME/.config/sandbox/tui-readonly.sb}"
+want_sandbox=0
+if [ "${STUI_SANDBOX:-0}" = "1" ] && [ -f "$sandbox_profile" ] && is_sandbox_safe "$cmd"; then
+  want_sandbox=1
 fi
+
+run_cmd() {
+  if [ "$want_sandbox" = "1" ]; then
+    exec sandbox-exec -f "$sandbox_profile" -D TARGET_DIR="$PWD" "$cmd"
+  else
+    exec "$cmd"
+  fi
+}
+
+if [ -n "${TUIOS_PANE_ID:-}" ] && command -v tuios >/dev/null 2>&1; then
+  # Inside tuios: open the selection as a new tuios window (pane/tab in tuios).
+  if [ "$want_sandbox" = "1" ]; then
+    exec tuios new-window "$cmd" --cwd "$PWD" -- \
+      sandbox-exec -f "$sandbox_profile" -D TARGET_DIR="$PWD" "$cmd"
+  else
+    exec tuios new-window "$cmd" --cwd "$PWD" -- "$cmd"
+  fi
+fi
+
+if command -v tuios >/dev/null 2>&1; then
+  # Outside tuios: spawn a Ghostty window attached to a fresh tuios session
+  # instead of taking over the current/default terminal.
+  session="tuis-$$-$(date +%s)"
+  tuios new "$session" --cwd "$PWD" --detach >/dev/null || run_cmd
+  if [ "$want_sandbox" = "1" ]; then
+    tuios new-window -s "$session" "$cmd" --cwd "$PWD" -- \
+      sandbox-exec -f "$sandbox_profile" -D TARGET_DIR="$PWD" "$cmd" >/dev/null || run_cmd
+  else
+    tuios new-window -s "$session" "$cmd" --cwd "$PWD" -- "$cmd" >/dev/null || run_cmd
+  fi
+  tuios close-window -s "$session" 0 >/dev/null 2>&1 || true
+  open -na Ghostty --args -e tuios attach "$session"
+  exit 0
+fi
+
+run_cmd
 

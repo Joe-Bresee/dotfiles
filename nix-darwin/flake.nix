@@ -168,6 +168,7 @@
             pkgs.aerospace
             pkgs.neovim
             pkgs.tuios
+            pkgs.jqp
             pkgs.lazygit
             pkgs.gh
             pkgs.delta
@@ -227,7 +228,7 @@
           # pi also auto-installs missing packages on startup, so failures
           # here (e.g. offline) are non-fatal.
           system.activationScripts.piPackages.text = ''
-            pi_pkgs="billion-context@0.1.219 pi-mcp-adapter@7.0.1 modern-web-guidance@1.0.4 pi-sleep-agent@0.8.29 pi-web-access@0.48.0 openwiki@0.9.0 pi-claude-bridge@0.13.3 @onkernel/browser-loop@0.12.1"
+            pi_pkgs="billion-context@0.1.219 pi-mcp-adapter@7.0.1 modern-web-guidance@1.0.4 pi-sleep-agent@0.8.29 pi-web-access@0.48.0 openwiki@0.9.0 pi-claude-bridge@0.13.3 @onkernel/browser-loop@0.12.1 pi-plan-limits@0.5.0"
             for spec in $pi_pkgs; do
               name=''${spec%@*}
               dir="/Users/jkbresee/.pi/agent/npm/node_modules/$name"

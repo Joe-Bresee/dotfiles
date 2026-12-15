@@ -110,6 +110,67 @@ fi
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd transient-prompt-precmd
 
+
+# TUIs that are safe to run under the read-only sandbox (no network, no writes needed).
+# Keep in sync with is_sandbox_safe() in ~/dotfiles/bin/tuis.
+_tui_sandbox_safe() {
+  case "$1" in
+    btop|htop|moon-buggy|fzf|jqp|diffnav|calinator) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+stui() {
+  local profile="$HOME/.config/sandbox/tui-readonly.sb"
+  local dir="$PWD"
+  local name="${1:t}"
+
+  if [[ $# -eq 0 ]]; then
+    echo "Usage: stui <command> [args...]"
+    return 1
+  fi
+
+  if [[ -n "$TUIOS_PANE_ID" || -n "$TUIOS_SESSION" ]]; then
+    if _tui_sandbox_safe "$1" && [[ -f "$profile" ]]; then
+      tuios new-window "$name" --cwd "$dir" -- \
+        env STUI_SANDBOX=1 SANDBOX_PROFILE="$profile" \
+        sandbox-exec -f "$profile" -D TARGET_DIR="$dir" "$@"
+    else
+      tuios new-window "$name" --cwd "$dir" -- "$@"
+    fi
+  else
+    multitui "$@"
+  fi
+}
+
+multitui() {
+  local profile="$HOME/.config/sandbox/tui-readonly.sb"
+  local dir="$PWD"
+  local cmd=("${@:-tuis}")
+  local name="${cmd[1]:t}"
+  local session="multitui-$$-$(date +%s)"
+
+  tuios new "$session" --cwd "$dir" --detach >/dev/null || return 1
+
+  # Run the tuis picker unsandboxed so it can manage tuios/Ghostty; it will
+  # sandbox only sandbox-safe selections itself. Direct app commands are
+  # sandboxed only when they are known-safe under tui-readonly.sb.
+  if [[ "${cmd[1]}" == "tuis" ]]; then
+    tuios new-window -s "$session" "$name" --cwd "$dir" -- \
+      env STUI_SANDBOX=1 SANDBOX_PROFILE="$profile" "${cmd[@]}" >/dev/null || return 1
+  elif _tui_sandbox_safe "${cmd[1]}" && [[ -f "$profile" ]]; then
+    tuios new-window -s "$session" "$name" --cwd "$dir" -- \
+      env STUI_SANDBOX=1 SANDBOX_PROFILE="$profile" \
+      sandbox-exec -f "$profile" -D TARGET_DIR="$dir" "${cmd[@]}" >/dev/null || return 1
+  else
+    tuios new-window -s "$session" "$name" --cwd "$dir" -- "${cmd[@]}" >/dev/null || return 1
+  fi
+
+  tuios close-window -s "$session" 0 >/dev/null 2>&1 || true
+
+  open -na Ghostty --args -e tuios attach "$session"
+}
+
 TRANSIENT_PROMPT="${PROMPT// prompt / prompt --profile transient }"
 
 function transient-prompt-precmd {
