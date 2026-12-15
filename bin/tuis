@@ -33,11 +33,16 @@ apps=(
 
 selection=$(printf '%s\n' "${apps[@]}" | \
   awk -F'|' '{printf "%-18s %s\n", $1, $2}' | \
-  fzf --prompt="Launch TUI > " \
-      --header="Select an app (Enter to open)" \
+  fzf --prompt="NORMAL > " \
+      --header="j/k: move | g/G: top/bottom | i or /: search | Enter: open | q: quit" \
       --height=60% \
       --layout=reverse \
-      --border=rounded)
+      --border=rounded \
+      --bind 'j:down,k:up,g:first,G:last,ctrl-d:half-page-down,ctrl-u:half-page-up,ctrl-j:down,ctrl-k:up,q:abort,h:ignore,l:ignore' \
+      --bind 'i:unbind(j,k,g,G,i,a,/,q,h,l)+change-prompt(INSERT > )+change-header(Type to filter | Esc: normal mode | Enter: open)' \
+      --bind 'a:unbind(j,k,g,G,i,a,/,q,h,l)+change-prompt(INSERT > )+change-header(Type to filter | Esc: normal mode | Enter: open)' \
+      --bind '/:unbind(j,k,g,G,i,a,/,q,h,l)+change-prompt(SEARCH > )+change-header(Type to filter | Esc: normal mode | Enter: open)' \
+      --bind 'esc:rebind(j,k,g,G,i,a,/,q,h,l)+change-prompt(NORMAL > )+change-header(j/k: move | g/G: top/bottom | i or /: search | Enter: open | q: quit)')
 
 [ -z "${selection:-}" ] && exit 0
 cmd=$(awk '{print $1}' <<< "$selection")
