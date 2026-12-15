@@ -200,6 +200,7 @@
             pkgs.w3m
             pkgs.chafa
             pkgs.moon-buggy
+            pkgs.haskellPackages.tui-launcher
 
             # Network and storage diagnostics
             pkgs.nmap

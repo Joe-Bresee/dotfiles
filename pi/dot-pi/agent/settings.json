@@ -405,7 +405,8 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-mcp-adapter@7.0.1\",\"scope\":\"user\"}": "7.0.1",
     "{\"source\":\"npm:pi-web-access@0.48.0\",\"scope\":\"user\"}": "0.48.0",
-    "{\"source\":\"npm:@onkernel/browser-loop@0.12.1\",\"scope\":\"user\"}": "0.12.1"
+    "{\"source\":\"npm:@onkernel/browser-loop@0.12.1\",\"scope\":\"user\"}": "0.12.1",
+    "{\"source\":\"npm:pi-plan-limits@0.5.0\",\"scope\":\"user\"}": "0.5.0"
   },
   "compaction": {
     "enabled": true,
