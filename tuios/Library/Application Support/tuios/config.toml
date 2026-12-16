@@ -123,10 +123,18 @@ pane_background = "off"
 desktop_background = "off"
 window_chrome_background = "off"
 dock_background = "off"
+gap = 5
+zen_mode = "mouse"
+show_clock = false
+show_cpu = true
+show_ram = true
+dock_mode_pill = "tiling"
+dock_compact = true
 
 [startup]
 tiled = true
 daemon = true
+layout = "bsp"
 
 [appearance.sidebar]
 background = "off"
