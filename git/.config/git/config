@@ -9,3 +9,5 @@
   conflictstyle = zdiff3
 [diff]
   colorMoved = default
+[credential]
+	helper = osxkeychain

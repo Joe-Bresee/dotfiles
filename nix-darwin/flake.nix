@@ -316,11 +316,13 @@
               "anthonymaley/musictui"
               "Sikarugir-App/sikarugir"
               "magicmark/tap"
+              "iamrohithrnair/tap"
             ];
             # CLI formulae
             brews = [
               "anthonymaley/musictui/musictui"
               "magicmark/tap/spacelist"
+              "emeraldian"
             ];
             # macOS applications
             casks = [
