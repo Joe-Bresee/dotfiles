@@ -35,6 +35,11 @@ source. The Stow package path `aerospace/.aerospace.toml` links to that file.
   The Gemini key is read from `~/.secrets/gemini-api-key`; the MCP toolkit path
   uses `$HOME` interpolation. Keep service credentials and generated
   `node_modules` out of this repository.
+- Emeraldian's config and custom `everforest-dark-soft` theme live in
+  `emeraldian/Library/Application Support/emeraldian/` (stowed as
+  `~/Library/Application Support/emeraldian/`). The theme extends the built-in
+  `everforest-dark` hues with the softer surfaces used by the other TUIs.
+  `state.json` and `auth.json` stay untracked next to the symlinks.
 - Atuin is local-only (sync off). Shell init lives in `zsh/.zshrc` and
   `bash/.bashrc`; agent command capture is `opencode/.config/opencode/plugins/atuin.ts`
   and `pi/dot-pi/agent/extensions/atuin.ts`, and both agents search history over

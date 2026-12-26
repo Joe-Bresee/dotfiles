@@ -1,0 +1,42 @@
+/* ==========================================
+   Everforest Toolbar Color Fix
+   Fixes fade/transition colors for Note Toolbar
+   to match Everforest palette
+   ========================================== */
+
+/* Dark mode Everforest colors */
+:root.isDarkTheme {
+  /* Toolbar background during fade - use Everforest dark yellow/green */
+  --cg-nt-tbar-bg-color: var(--color-green); /* #a7c080 */
+  --cg-nt-tbar-bg-color-hover: var(--color-yellow); /* #dbbc7f */
+}
+
+/* Light mode Everforest colors */
+:root:not(.isDarkTheme) {
+  --cg-nt-tbar-bg-color: var(--color-green); /* #8da101 */
+  --cg-nt-tbar-bg-color-hover: var(--color-yellow); /* #dfa000 */
+}
+
+/* Ensure toolbar text/ink colors match everforest */
+.callout[data-callout="note-toolbar"] {
+  --cg-nt-tbar-text-color: var(--text-normal);
+  --cg-nt-tbar-text-color-muted: var(--text-muted);
+}
+
+/* Optional: smooth transition for the colors */
+.callout[data-callout="note-toolbar"] {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Fallback for other toolbar variants */
+.plugin-tasks-toolbar,
+.editing-toolbar {
+  background-color: var(--color-green) !important;
+  color: var(--text-normal) !important;
+}
+
+/* Reduce neon colors from showing through transparency */
+:root.isDarkTheme {
+  --background-modifier-opacity: 1;
+  --callout-background-color: var(--color-green);
+}

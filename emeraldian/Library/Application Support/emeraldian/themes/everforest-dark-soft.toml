@@ -1,0 +1,41 @@
+# Everforest Dark Soft for Emeraldian, matching the rest of the dotfiles.
+# Inherits the hues from the built-in everforest-dark and shifts only the
+# surfaces and faint text to the softer palette used by btop, starship, etc.
+name = "everforest-dark-soft"
+extends = "everforest-dark"
+dark = true
+
+# Surfaces: #333C43 (bg), #3A464C (bg1), #434F55 (bg2),
+# #4D5960 (bg3), #293136 (mantle/crust)
+bg_primary = "#333C43"
+bg_primary_alt = "#3A464C"
+bg_secondary = "#3A464C"
+bg_secondary_alt = "#293136"
+bg_hover = "#4D5960"
+bg_active = "#434F55"
+bg_selection = "#434F55"
+border = "#4D5960"
+scrollbar_thumb = "#4D5960"
+hr = "#4D5960"
+table_border = "#4D5960"
+ribbon_bg = "#293136"
+statusbar_bg = "#293136"
+tab_bar_bg = "#3A464C"
+titlebar_bg = "#3A464C"
+tab_active_bg = "#333C43"
+scrollbar_track = "#3A464C"
+code_bg = "#3A464C"
+cursor_line_bg = "#3A464C"
+tag_bg = "#4D5960"
+text_highlight_fg = "#333C43"
+graph_bg = "#333C43"
+
+# Dim text, matching btop's inactive_fg and basalt's grey1
+text_faint = "#859289"
+ribbon_icon = "#859289"
+tab_inactive_fg = "#859289"
+strikethrough = "#859289"
+link_unresolved = "#859289"
+syn_comment = "#859289"
+graph_node_unresolved = "#859289"
+line_number = "#859289"
