@@ -4,8 +4,8 @@
   "markdown": {
     "mermaid": "streaming"
   },
-  "defaultProvider": "mlx-qwen",
-  "defaultModel": "mlx-community/Qwen3.5-9B-MLX-4bit",
+  "defaultProvider": "openrouter",
+  "defaultModel": "openrouter/free",
   "enabledModels": [
     "mlx-qwen/mlx-community/Qwen3.5-4B-4bit",
     "mlx-qwen/mlx-community/Qwen3.5-9B-MLX-4bit",

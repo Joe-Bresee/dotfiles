@@ -341,7 +341,7 @@
               "discord"
               "raspberry-pi-imager"
               "garmin-express"
-              "orcaslicer"
+              "steam"
             ];
           };
         };

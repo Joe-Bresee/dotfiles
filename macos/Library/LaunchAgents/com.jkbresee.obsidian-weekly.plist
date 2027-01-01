@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.jkbresee.obsidian-weekly</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/jkbresee/bin/obsidian-daily.sh</string>
+    <string>Weekly</string>
+  </array>
+
+  <!-- Weekly on Monday at 08:00 local time -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>8</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+    <key>Weekday</key>
+    <integer>1</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/Users/jkbresee/Library/Logs/obsidian-weekly.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/jkbresee/Library/Logs/obsidian-weekly.err.log</string>
+</dict>
+</plist>

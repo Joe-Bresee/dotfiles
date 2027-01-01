@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.jkbresee.obsidian-yearly</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/jkbresee/bin/obsidian-daily.sh</string>
+    <string>Yearly</string>
+  </array>
+
+  <!-- Yearly on January 1 at 08:00 local time -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>8</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+    <key>Day</key>
+    <integer>1</integer>
+    <key>Month</key>
+    <integer>1</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/Users/jkbresee/Library/Logs/obsidian-yearly.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/jkbresee/Library/Logs/obsidian-yearly.err.log</string>
+</dict>
+</plist>
